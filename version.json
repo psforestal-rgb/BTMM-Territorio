@@ -1,9 +1,7 @@
 {
-  "version": "1.9",
+  "version": "1.10",
   "fecha": "31-12-2026",
   "cambios": [
-    "Agrega a la parte 2 los mojones del PNLQ colocados sin registro completo, que quedan sin validar hasta cotejarlos con los 253 vértices del decreto, con inventario, entrevistas, búsqueda en campo y medición GNSS (acciones 2.5.1 a 2.5.5).",
-    "Abre la redefinición de límites como línea de trabajo a futuro: ampliación de la RBCV con fincas estatales, tramos del PNLQ junto a la Interamericana, la hipótesis de excluir terrenos con instalaciones de servicio público, sujeta a estudios técnicos, el saldo en metros cuadrados y el análisis ambiental del predio en curso (acciones 2.6.1 a 2.6.6).",
-    "Distingue la corrección cartográfica del cambio de límite con el D. 32981-MINAE, los arts. 36 y 38 de la LOA y tres votos de la Sala Constitucional, y suma la capa de mojones a la parte 8."
+    "Corrige el título de la parte 2, el resumen inicial y el paso sobre la franja de 2 km: ningún límite tiene un amojonamiento verificado, y en el PNLQ hay mojones colocados por el parque sin registro completo, coherente con la versión 1.9. No cambia acciones, fechas ni pendientes."
   ]
 }
