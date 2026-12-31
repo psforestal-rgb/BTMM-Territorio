@@ -1,0 +1,8 @@
+{
+  "version": "1.1",
+  "fecha": "31-12-2026",
+  "cambios": [
+    "Formato para leer en el teléfono: índice de contenidos fijo, mapas ampliables, marcadores, resaltado, notas escritas y de voz.",
+    "La página avisa y obliga a actualizar cuando se publica una versión nueva del plan; las anotaciones se conservan."
+  ]
+}

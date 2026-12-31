@@ -9,3 +9,30 @@ La página es `index.html`, un archivo autocontenido con los mapas incluidos, ma
 Está hecha para leerse en el teléfono, a una sola columna: índice de contenidos desplegable que marca dónde va el lector, mapas ampliables, fuentes enlazadas por parte, tema claro, sepia u oscuro, tamaño de letra y lectura en voz alta con la voz del dispositivo. Quien la lee puede poner marcadores, resaltar párrafos o palabras en cuatro colores y dejar notas escritas o de voz; todo eso se guarda solo en su navegador (localStorage e IndexedDB) y se puede exportar e importar como archivo. La página no envía datos a ningún servidor. `sw.js` guarda la página en el navegador para abrirla sin conexión después de la primera visita.
 
 No contiene datos personales ni detalle por finca: la tenencia aparece solo en cifras agregadas por área, sin números de finca, de plano ni códigos de polígono, y las hipótesis van marcadas «por verificar». Los casos privados (ocupaciones, comercios, concesiones de agua) se describen sin datos que los identifiquen y sin números de expediente, y las rutas no oficiales no se nombran.
+
+## Versiones y actualización obligatoria
+
+El plan es dinámico: se corrige y se amplía con el tiempo. La versión vigente está en un solo lugar, `version.json`:
+
+```json
+{
+  "version": "1.2",
+  "fecha": "01-01-2027",
+  "cambios": ["Frase corta con lo que cambió, tomada de la bitácora de la parte 13."]
+}
+```
+
+Cada vez que la página se abre, vuelve a estar visible o recupera la conexión, y cada 10 minutos mientras está abierta, consulta `version.json` sin caché. Si el número publicado es mayor que el de la página, muestra un aviso que no se puede cerrar con la versión nueva y sus cambios, y al tocar «Actualizar ahora» guarda la nota abierta o la grabación en curso y recarga la versión nueva sin pasar por la caché. Después de actualizar muestra una vez las novedades. Sin conexión abre la última versión guardada y dice cuál es. La versión y la fecha se ven en la portada.
+
+Las anotaciones de cada lector sobreviven al cambio. Si un párrafo anotado cambió, la anotación se reubica y queda marcada como «párrafo modificado»; si desapareció, queda en la lista ★ con su texto y su nota, marcada igual. Ninguna se borra sola.
+
+### Procedimiento para publicar una versión nueva
+
+1. Corregir el contenido en el markdown del plan y regenerar con pandoc el HTML de entrada (con los mapas incrustados).
+2. Editar `version.json`: subir el número (1.2, 1.3…), poner la fecha (DD-MM-AAAA) y una o varias frases en `cambios`. Es el único lugar donde se cambia la versión: la portada, la nota de documento de trabajo y el aviso la toman de ahí.
+3. Armar la página: `python3 build.py ENTRADA.html index.html publica version.json` (las herramientas están en la carpeta del proyecto, `plan-territorial/movil/herramientas`).
+4. Subir `index.html` y `version.json` juntos, en el mismo commit. Si se sube solo uno de los dos, la página no se actualiza o avisa de una versión que todavía no está.
+
+La copia interna se arma igual con `interna`; no se actualiza sola porque es un archivo local, pero al abrirla con conexión compara su número con el de esta página y avisa si quedó atrás.
+
+Para no perder anotaciones al corregir: no cambiar sin necesidad los identificadores de los encabezados y, al corregir un párrafo, tocar el medio o el final y no su comienzo (la página reubica cada párrafo por sus primeros 80 caracteres dentro de su sección).

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-version="1.1" data-fecha="31-12-2026" data-version-url="version.json" data-version-modo="forzar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1f4a3c">
+<link rel="icon" href="data:,">
 <title>Ordenar el territorio del BTMM: plan del componente territorial</title>
 <meta name="description" content="Plan del componente territorial del Bloque Tapantí–Macizo de la Muerte (SINAC, ACC). Lectura para teléfono con índice, mapas ampliables y anotaciones locales.">
 <style>
@@ -51,6 +52,18 @@ border:1px solid rgba(255,255,255,.45);border-radius:8px;min-height:44px;padding
 .portada h1{font:800 clamp(30px,8vw,46px)/1.08 system-ui,sans-serif;margin:0 0 12px;color:var(--band-ink)}
 .portada .sub{font-size:18px;line-height:1.45;margin:0 0 10px;opacity:.95}
 .portada .ed{font:500 14px/1.45 system-ui,sans-serif;opacity:.85;margin:0 0 14px}
+.portada .estado-version{font:500 13.5px/1.45 system-ui,sans-serif;opacity:.9;margin:-8px 0 14px}
+.portada .estado-version:empty{display:none}
+.cambios{margin:0 0 12px;padding-left:1.3em;font:400 15px/1.5 system-ui,sans-serif}
+.cambios li{margin:.3em 0}
+.forzar{position:fixed;inset:0;z-index:100;background:rgba(5,10,8,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.forzar-in{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;padding:20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.forzar-in b{display:block;font:800 21px/1.25 system-ui,sans-serif;margin-bottom:8px}
+.forzar-in p{font:400 15px/1.5 system-ui,sans-serif;margin:0 0 10px}
+.forzar-in .boton{width:100%;min-height:52px;font-size:17px}
+.fz-error{color:light-dark(#b42318,#ff9a8f);font-weight:600!important}
+body.bloqueado{overflow:hidden}
+.chip.mod{border-color:light-dark(#b45309,#f6ad55);color:light-dark(#b45309,#f6ad55)}
 .portada .nota-trabajo{font:500 15px/1.5 system-ui,sans-serif;margin:0 0 18px;padding-left:12px;border-left:3px solid var(--accent)}
 .portada .privado{font:400 13.5px/1.45 system-ui,sans-serif;opacity:.85;margin:16px 0 0}
 .portada .acciones{display:flex;flex-wrap:wrap;gap:10px}
@@ -255,6 +268,7 @@ main{padding-bottom:0}.portada{background:none;color:#000}.portada h1{color:#000
     <h1>Ordenar el territorio del BTMM</h1>
     <p class="sub">Plan del componente territorial</p>
     <p class="ed">Área de Conservación Central, SINAC. Versión 1.1 del 31-12-2026.</p>
+    <p class="estado-version" id="estado-version" aria-live="polite"></p>
     <p class="nota-trabajo">Documento de trabajo. Propuesta técnica no oficial del componente territorial del BTMM (SINAC, Área de Conservación Central). No sustituye certificaciones registrales, estudios de título ni actos administrativos. Versión 1.1, 31-12-2026.</p>
     <div class="acciones">
       <a class="btn-1" href="#indice-general">Empezar a leer</a>
@@ -3892,6 +3906,7 @@ autor del plan antes de cualquier uso oficial.</p>
     <label class="interruptor"><input type="checkbox" id="aj-tocar"> Tocar un párrafo abre la barra para anotar</label>
     <h3>Sin conexión</h3>
     <p class="vacio" id="estado-offline">La página trae los mapas incluidos: una vez cargada, se lee sin conexión.</p>
+    <p class="vacio" id="estado-version-aj"></p>
   </div>
 </div>
 
@@ -3910,7 +3925,31 @@ autor del plan antes de cualquier uso oficial.</p>
   <div class="lienzo"><img alt=""></div>
 </div>
 
+<div class="hoja" id="hoja-novedades" hidden role="dialog" aria-modal="true" aria-labelledby="nv-tit">
+  <div class="velo" data-cerrar-hoja></div>
+  <div class="hoja-in">
+    <div class="cab"><b id="nv-tit">Novedades</b><button class="cerrar" type="button" data-cerrar-hoja>Cerrar</button></div>
+    <p class="vacio" id="nv-ver"></p>
+    <h3>Qué cambió</h3>
+    <ul class="cambios" id="nv-cambios"></ul>
+    <p class="vacio" id="nv-anot"></p>
+    <div class="fila"><button class="boton prim" type="button" data-cerrar-hoja>Seguir leyendo</button></div>
+  </div>
+</div>
+
+<div class="forzar" id="forzar" hidden role="alertdialog" aria-modal="true" aria-labelledby="fz-tit" aria-describedby="fz-ver">
+  <div class="forzar-in">
+    <b id="fz-tit">Hay una versión nueva del plan</b>
+    <p id="fz-ver"></p>
+    <ul class="cambios" id="fz-cambios"></ul>
+    <p class="vacio">Sus marcadores, resaltados y notas se conservan. Si un párrafo que anotó cambió, la nota queda marcada como «párrafo modificado».</p>
+    <p class="fz-error" id="fz-error" hidden></p>
+    <button class="boton prim" type="button" id="fz-actualizar">Actualizar ahora</button>
+  </div>
+</div>
+
 <p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
+<script type="application/json" id="datos-version">{"version": "1.1", "fecha": "31-12-2026", "cambios": ["Formato para leer en el teléfono: índice de contenidos fijo, mapas ampliables, marcadores, resaltado, notas escritas y de voz.", "La página avisa y obliga a actualizar cuando se publica una versión nueva del plan; las anotaciones se conservan."]}</script>
 
 <script>
 'use strict';
@@ -3923,6 +3962,8 @@ autor del plan antes de cualquier uso oficial.</p>
   const K_AN = 'btmm-terr-anot', K_AJ = 'btmm-terr-ajustes', K_POS = 'btmm-terr-pos', K_VOZ = 'btmm-terr-voz';
   const FORMATO = 'btmm-territorio-anotaciones';
   try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const raizDoc = document.documentElement;
+  const VER = { v: raizDoc.dataset.version || '', f: raizDoc.dataset.fecha || '', url: raizDoc.dataset.versionUrl || '', modo: raizDoc.dataset.versionModo || 'forzar' };
 
   // ---------- Almacenamiento local ----------
   const store = (() => { try { const k = '__btmm_t'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
@@ -3955,6 +3996,7 @@ autor del plan antes de cualquier uso oficial.</p>
     else if (despues) despues();
   };
   addEventListener('popstate', () => {
+    if (document.body.classList.contains('bloqueado')) return;
     if (ignorarPop > 0) { ignorarPop -= 1; if (trasPop) { const f = trasPop; trasPop = null; setTimeout(f, 0); } return; }
     if (capas.length) { const c = capas.pop(); c(); }
   });
@@ -4004,7 +4046,7 @@ autor del plan antes de cualquier uso oficial.</p>
     const it = {
       k: r.k, s: recorte(r.s, 400), sid: recorte(r.sid, 300), x: recorte(r.x, 400),
       m: r.m === true, c: COLORES.includes(r.c) ? r.c : '', n: recorte(r.n, 20000),
-      a: [], fr: [], t: numero(r.t),
+      a: [], fr: [], t: numero(r.t), ve: recorte(r.ve, 20),
     };
     if (Array.isArray(r.a)) for (const a of r.a.slice(0, 60)) if (a && typeof a.id === 'string' && ID_OK.test(a.id)) it.a.push({ id: a.id, d: Math.max(0, Math.min(36000, numero(a.d))), t: numero(a.t) });
     if (Array.isArray(r.fr)) for (const f of r.fr.slice(0, 300)) {
@@ -4025,8 +4067,9 @@ autor del plan antes de cualquier uso oficial.</p>
   // Ubicar cada anotación en su párrafo; si el texto cambió, se busca por el extracto en la misma sección
   let ubic = new Map();   // k -> el
   let itemEn = new Map(); // el -> k
+  let modif = new Set();  // anotaciones cuyo párrafo cambió desde que se anotaron
   const ubicar = () => {
-    ubic = new Map(); itemEn = new Map();
+    ubic = new Map(); itemEn = new Map(); modif = new Set();
     const pend = [];
     for (const it of Object.values(anot)) {
       const el = elDe.get(it.k);
@@ -4039,7 +4082,7 @@ autor del plan antes de cualquier uso oficial.</p>
       const cand = bloques.filter(el => !itemEn.has(el) && (sidDe.get(el) === it.sid || !elDe.has(it.k)));
       const el = cand.find(e => sidDe.get(e) === it.sid && textoDe(e).startsWith(cab)) || cand.find(e => textoDe(e).startsWith(cab))
         || cand.find(e => sidDe.get(e) === it.sid && textoDe(e).includes(base.slice(0, 50)));
-      if (el) { ubic.set(it.k, el); itemEn.set(el, it.k); }
+      if (el) { ubic.set(it.k, el); itemEn.set(el, it.k); modif.add(it.k); }
     }
   };
   const itemDe = el => { const k = itemEn.get(el); return k ? anot[k] : null; };
@@ -4093,12 +4136,12 @@ autor del plan antes de cualquier uso oficial.</p>
       perdidosFr.delete(f.id);
       envolver(raiz, i, i + f.q.length, f);
     }
-    const nAud = it.a.length;
-    if (it.n || nAud) {
+    const nAud = it.a.length, mod = modif.has(it.k);
+    if (it.n || nAud || mod) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip';
-      b.textContent = (it.n ? '✎ nota' : '') + (it.n && nAud ? ' · ' : '') + (nAud ? '🎙 ' + nAud : '');
-      b.setAttribute('aria-label', 'Ver la nota de este párrafo');
+      b.type = 'button'; b.className = 'chip' + (mod ? ' mod' : '');
+      b.textContent = [it.n ? '✎ nota' : '', nAud ? '🎙 ' + nAud : '', mod ? '⚠ párrafo modificado' : ''].filter(Boolean).join(' · ');
+      b.setAttribute('aria-label', mod ? 'Este párrafo cambió desde que lo anotó: ver la anotación' : 'Ver la nota de este párrafo');
       raiz.append(b);
     }
   };
@@ -4119,7 +4162,13 @@ autor del plan antes de cualquier uso oficial.</p>
   const actualizar = (el, cambios) => {
     let it = itemDe(el);
     if (!it) { it = base(el); anot[it.k] = it; ubic.set(it.k, el); itemEn.set(el, it.k); decorados.add(el); }
-    Object.assign(it, cambios); it.t = Date.now();
+    const kNueva = keyDe.get(el);
+    if (it.k !== kNueva && !anot[kNueva]) {
+      // Al tocar una anotación de un párrafo modificado, queda asociada al texto nuevo
+      delete anot[it.k]; ubic.delete(it.k); modif.delete(it.k);
+      it.k = kNueva; anot[kNueva] = it; ubic.set(kNueva, el); itemEn.set(el, kNueva);
+    }
+    Object.assign(it, cambios); it.t = Date.now(); it.ve = VER.v;
     it.s = secDe.get(el) || it.s; it.x = extracto(el, 200);
     if (vacio(it)) { delete anot[it.k]; ubic.delete(it.k); itemEn.delete(el); }
     guardarAnot(); pintarUno(el); contar();
@@ -4349,7 +4398,8 @@ autor del plan antes de cualquier uso oficial.</p>
     const it = itemDe(el);
     const f = edFr && it ? it.fr.find(x => x.id === edFr) : null;
     $('#ed-tit').textContent = f ? 'Nota del resaltado' : 'Notas del párrafo';
-    $('#ed-ext').textContent = f ? '«' + norm(f.q) + '»' : secDe.get(el) + ' · ' + extracto(el, 400);
+    $('#ed-ext').textContent = (f ? '«' + norm(f.q) + '»' : secDe.get(el) + ' · ' + extracto(el, 400))
+      + (it && modif.has(it.k) ? '  ⚠ Este párrafo cambió desde que lo anotó. Antes empezaba así: «' + norm(it.x) + '». Al guardar, la anotación queda asociada al texto nuevo.' : '');
     $('#ed-texto').value = f ? f.n : (it ? it.n : '');
     const conAudio = !f;
     $$('#hoja-editor h3')[1].hidden = !conAudio; $('#ed-audios').hidden = !conAudio;
@@ -4459,7 +4509,7 @@ autor del plan antes de cualquier uso oficial.</p>
     for (const it of Object.values(anot)) {
       const el = ubic.get(it.k) || null;
       const orden = el ? posDe.get(el) : 1e9;
-      const comun = { k: it.k, el, orden, sec: it.s || (el && secDe.get(el)) || '' };
+      const comun = { k: it.k, el, orden, sec: it.s || (el && secDe.get(el)) || '', mod: modif.has(it.k) };
       if (tipo === 'marcas' && it.m) r.push(Object.assign({ txt: it.x }, comun));
       if (tipo === 'resaltados') {
         if (it.c) r.push(Object.assign({ txt: it.x, color: it.c, meta: 'Párrafo completo' }, comun));
@@ -4501,7 +4551,8 @@ autor del plan antes de cualquier uso oficial.</p>
       x.append(document.createTextNode(en.txt || '')); b.append(x);
       if (en.nota) { const nn = document.createElement('span'); nn.className = 'item-nota'; nn.textContent = en.nota; b.append(nn); }
       if (en.meta) { const mm = document.createElement('span'); mm.className = 'item-meta'; mm.textContent = en.meta; b.append(mm); }
-      if (perdido) { const mm = document.createElement('span'); mm.className = 'item-meta'; mm.textContent = 'No se encontró este texto en esta versión del plan.'; b.append(mm); }
+      if (en.mod && !perdido) { const mm = document.createElement('span'); mm.className = 'item-meta'; mm.textContent = '⚠ Párrafo modificado: el texto cambió desde que lo anotó.'; b.append(mm); }
+      if (perdido) { const mm = document.createElement('span'); mm.className = 'item-meta'; mm.textContent = en.fr && en.el ? '⚠ Párrafo modificado: estas palabras ya no están en esta versión del plan.' : '⚠ Párrafo modificado o eliminado: no se encontró en esta versión del plan.'; b.append(mm); }
       b.addEventListener('click', () => { if (!perdido) cerrarHoja(() => irA(pestana, i)); });
       li.append(b);
       if (perdido) {
@@ -4822,6 +4873,7 @@ autor del plan antes de cualquier uso oficial.</p>
 
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('bloqueado')) { e.preventDefault(); return; }
     if (capas.length) cerrarCapa(); else if (modo) cerrarAccion(); else if (nav) cerrarNav();
   });
 
@@ -4954,9 +5006,112 @@ autor del plan antes de cualquier uso oficial.</p>
 
   // ---------- Sin conexión ----------
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').then(() => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(() => {
       $('#estado-offline').textContent = 'La página trae los mapas incluidos: una vez cargada, se lee sin conexión. En este navegador queda guardada para abrirla también sin conexión después de la primera visita.';
     }, () => {});
+  }
+
+
+  // ---------- Versiones: aviso obligatorio de actualización ----------
+  const K_VER = 'btmm-terr-version', K_ACT = 'btmm-terr-actualizando';
+  const partesVer = v => String(v || '').split('.').map(x => parseInt(x, 10) || 0);
+  const compararVer = (a, b) => { const x = partesVer(a), y = partesVer(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+  const datosPagina = (() => { try { return JSON.parse($('#datos-version').textContent || '{}'); } catch (e) { return {}; } })();
+  const validarVersion = d => {
+    if (!d || typeof d !== 'object' || typeof d.version !== 'string' || !/^\d+(\.\d+){0,3}$/.test(d.version)) return null;
+    return { version: d.version, fecha: recorte(d.fecha, 30), cambios: Array.isArray(d.cambios) ? d.cambios.filter(x => typeof x === 'string').slice(0, 30).map(x => x.slice(0, 600)) : [] };
+  };
+  const etiquetaVer = (v, f) => 'versión ' + v + (f ? ' del ' + f : '');
+  const ponerEstado = txt => { $('#estado-version').textContent = txt; $('#estado-version-aj').textContent = txt; };
+  const horaCorta = () => { try { return new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  const sesion = (() => { try { const k = '__btmm_s'; sessionStorage.setItem(k, '1'); sessionStorage.removeItem(k); return sessionStorage; } catch (e) { return null; } })();
+  const listaCambios = (ul, cambios) => {
+    ul.textContent = '';
+    for (const c of cambios) { const li = document.createElement('li'); li.textContent = c; ul.append(li); }
+    ul.hidden = !cambios.length;
+  };
+  let forzando = null;
+  const mostrarForzado = (d, error) => {
+    forzando = d;
+    cerrarAccion(); cerrarNav();
+    try { lector.terminar(false); } catch (e) {}
+    while (capas.length) { const c = capas.pop(); try { c(); } catch (e) {} }
+    $('#fz-ver').textContent = 'Se publicó la ' + etiquetaVer(d.version, d.fecha) + '. Usted está leyendo la ' + etiquetaVer(VER.v, VER.f) + '. Para seguir hay que actualizar.';
+    listaCambios($('#fz-cambios'), d.cambios);
+    $('#fz-error').hidden = !error; $('#fz-error').textContent = error || '';
+    const b = $('#fz-actualizar'); b.disabled = false; b.textContent = error ? 'Reintentar' : 'Actualizar ahora';
+    $('#aviso').hidden = true; $('#forzar').hidden = false; document.body.classList.add('bloqueado');
+    for (const el of [$('header.barra'), $('#portada'), main, $('footer.pie-final')]) if (el) el.setAttribute('inert', '');
+    setTimeout(() => { try { b.focus(); } catch (e) {} }, 50);
+  };
+  const esperarGrabacion = () => new Promise(res => {
+    if (!grab) { res(); return; }
+    detenerGrabacion(false);
+    let n = 0; const t = setInterval(() => { if (!grab || ++n > 40) { clearInterval(t); setTimeout(res, 600); } }, 100);
+  });
+  $('#fz-actualizar').addEventListener('click', async () => {
+    if (!forzando) return;
+    const b = $('#fz-actualizar'); b.disabled = true; b.textContent = 'Actualizando…';
+    try { if (edEl && $('#ed-texto').value.replace(/\s+$/, '')) guardarNota(); } catch (e) {}
+    await esperarGrabacion();
+    if (sesion) sesion.setItem(K_ACT, forzando.version);
+    try { if ('serviceWorker' in navigator) { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } } catch (e) {}
+    location.replace(location.pathname + '?v=' + encodeURIComponent(forzando.version) + location.hash);
+  });
+  let ultimoAvisoOffline = 0;
+  const revisarVersion = async () => {
+    if (!VER.url || !VER.v || forzando) return null;
+    if (location.protocol === 'file:' && VER.modo === 'forzar') { ponerEstado('Copia local, ' + etiquetaVer(VER.v, VER.f) + '.'); return null; }
+    let d = null;
+    try {
+      const r = await fetch(VER.url + (VER.url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('http ' + r.status);
+      d = validarVersion(await r.json());
+      if (!d) throw new Error('formato');
+    } catch (e) {
+      const sinRed = navigator.onLine === false || e instanceof TypeError;
+      ponerEstado((sinRed ? 'Sin conexión: está leyendo la ' : 'No se pudo comprobar si hay una versión nueva; está leyendo la ') + etiquetaVer(VER.v, VER.f) + (location.protocol === 'file:' ? ', copia local.' : ', guardada en este dispositivo.'));
+      if (sinRed && VER.modo === 'forzar' && Date.now() - ultimoAvisoOffline > 600000) { ultimoAvisoOffline = Date.now(); avisar('Sin conexión: está leyendo la ' + etiquetaVer(VER.v, VER.f) + ' guardada en este dispositivo.', 5000); }
+      return null;
+    }
+    if (compararVer(d.version, VER.v) > 0) {
+      if (VER.modo === 'forzar') mostrarForzado(d);
+      else {
+        const txt = 'Hay una versión más nueva del plan en la página pública (' + etiquetaVer(d.version, d.fecha) + '). Esta copia interna es la ' + etiquetaVer(VER.v, VER.f) + ': conviene generar la copia interna nueva.';
+        ponerEstado(txt); avisar(txt, 9000);
+      }
+    } else ponerEstado('Está al día: ' + etiquetaVer(VER.v, VER.f) + ' (comprobado a las ' + horaCorta() + ').');
+    return d;
+  };
+  // Tras una actualización: comprobar que llegó la versión pedida y mostrar las novedades
+  const trasActualizar = () => {
+    if (location.search && /[?&]v=/.test(location.search)) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
+    const pedida = sesion ? sesion.getItem(K_ACT) : null;
+    if (sesion) sesion.removeItem(K_ACT);
+    if (pedida && compararVer(pedida, VER.v) > 0) {
+      mostrarForzado({ version: pedida, fecha: '', cambios: [] }, 'No se pudo descargar la versión nueva. Revise la conexión y toque Reintentar.');
+      return;
+    }
+    const vista = leer(K_VER, null);
+    guardar(K_VER, VER.v);
+    if (vista && vista !== VER.v && VER.v) {
+      $('#nv-tit').textContent = 'Novedades de la versión ' + VER.v;
+      $('#nv-ver').textContent = 'El plan se actualizó de la versión ' + vista + ' a la ' + etiquetaVer(VER.v, VER.f) + '.';
+      listaCambios($('#nv-cambios'), (datosPagina.version === VER.v && Array.isArray(datosPagina.cambios)) ? datosPagina.cambios : []);
+      $$('#hoja-novedades h3')[0].hidden = !$('#nv-cambios').children.length;
+      const total = Object.keys(anot).length;
+      const perdidas = Object.values(anot).filter(it => !ubic.has(it.k)).length + Object.values(anot).reduce((n, it) => n + (ubic.has(it.k) ? it.fr.filter(f => perdidosFr.has(f.id)).length : 0), 0);
+      const mod = modif.size;
+      $('#nv-anot').textContent = !total ? '' : (mod || perdidas)
+        ? 'De sus anotaciones, ' + (mod ? mod + (mod === 1 ? ' está en un párrafo que cambió' : ' están en párrafos que cambiaron') : '') + (mod && perdidas ? ' y ' : '') + (perdidas ? perdidas + (perdidas === 1 ? ' no se encontró en esta versión' : ' no se encontraron en esta versión') : '') + '. Están marcadas como «párrafo modificado» en la lista ★; ninguna se borró.'
+        : 'Sus ' + total + ' anotaciones siguen en su lugar.';
+      abrirHoja($('#hoja-novedades'));
+    }
+  };
+  if (VER.url) {
+    setInterval(() => { if (document.visibilityState === 'visible') revisarVersion(); }, 10 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarVersion(); });
+    addEventListener('online', () => revisarVersion());
   }
 
   // ---------- Arranque ----------
@@ -4964,7 +5119,9 @@ autor del plan antes de cualquier uso oficial.</p>
   pintar();
   medir();
   if (location.hash) { const d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d) setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'instant' }), 50); }
-  window.__btmm = { anot: () => anot, pintar, lector, bloques: () => bloques.length, ubic: () => ubic };
+  trasActualizar();
+  revisarVersion();
+  window.__btmm = { anot: () => anot, pintar, lector, bloques: () => bloques.length, ubic: () => ubic, modif: () => modif, revisarVersion, version: VER };
 })();
 
 </script>
