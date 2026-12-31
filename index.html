@@ -1,38 +1,44 @@
 <!DOCTYPE html>
-<html lang="es" data-version="1.7" data-fecha="31-12-2026" data-version-url="version.json" data-version-modo="forzar">
+<html lang="es" data-version="1.8" data-fecha="31-12-2026" data-version-url="version.json" data-version-modo="forzar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1f4a3c">
+<meta name="theme-color" content="#021a53">
 <link rel="icon" href="data:,">
 <title>Ordenar el territorio del BTMM: plan del componente territorial</title>
-<meta name="description" content="Plan del componente territorial del Bloque Tapantí–Macizo de la Muerte (SINAC, ACC). Lectura para teléfono con índice, mapas ampliables y anotaciones locales.">
+<meta name="description" content="Propuesta de trabajo, no oficial, del plan del componente territorial del Bloque Tapantí–Macizo de la Muerte (Área de Conservación Central). Lectura para teléfono con índice, mapas ampliables y anotaciones locales.">
 <style>
+/* Paleta y tipografía de la versión pública 1.8, cercanas a la identidad gráfica del Gobierno de Costa Rica 2026-2030.
+   Colores del Manual de identidad gráfica 2026-2030 del MEP (p. 10), que adopta el Manual de Marca del Gobierno de Costa Rica:
+   #021a53, #002e7a, #164687 (azules), #cfac65 (dorado), #c1c5c8 (gris) y #ffffff. Los demás tonos son derivados para texto y modo oscuro.
+   Tipografía: Baskerville (mismo manual, pp. 11 y 20), usada solo si el dispositivo la tiene; no se descarga ninguna fuente.
+   Sin escudo, logos ni marcas del Gobierno, del MINAE ni del SINAC. */
 :root{color-scheme:light;
---bg:#ffffff;--ink:#17211e;--soft:#4c5a55;
---band:#1f4a3c;--band-ink:#f3f7f5;--accent:#c2410c;
---line:#d9e1dd;--tint:#eef3f1;--link:#1d5f8a;
---sel:#e3eefc;--h2:#1f4a3c;
+--serif:Baskerville,"Libre Baskerville","Baskerville Old Face","Iowan Old Style",Georgia,"Noto Serif","Times New Roman",serif;
+--bg:#ffffff;--ink:#1b2233;--soft:#4a5368;
+--band:#021a53;--band-ink:#f3f5fa;--accent:#cfac65;--accent-ink:#002e7a;
+--line:#c1c5c8;--tint:#eef1f6;--link:#164687;
+--sel:#e1e8f4;--h2:#002e7a;
 --hl-amarillo:#fff0a0;--hl-verde:#cdf3c6;
---hl-azul:#cde6ff;--hl-rosa:#ffd3e2;--on-accent:#fff}
+--hl-azul:#cde6ff;--hl-rosa:#ffd3e2;--on-accent:#021a53}
 @supports (color:light-dark(#000,#fff)){
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#17211e,#e6ece9);--soft:light-dark(#4c5a55,#a9b7b1);
---band:light-dark(#1f4a3c,#163a2f);--band-ink:#f3f7f5;--accent:light-dark(#c2410c,#ff8a5c);
---line:light-dark(#d9e1dd,#2a3a35);--tint:light-dark(#eef3f1,#16231f);--link:light-dark(#1d5f8a,#8cc4ea);
---sel:light-dark(#e3eefc,#1d2d40);--h2:light-dark(#1f4a3c,#cfe6dc);
+--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#1b2233,#e8ebf2);--soft:light-dark(#4a5368,#a9b2c6);
+--band:#021a53;--band-ink:#f3f5fa;--accent:#cfac65;--accent-ink:light-dark(#002e7a,#cfac65);
+--line:light-dark(#c1c5c8,#26324f);--tint:light-dark(#eef1f6,#121d3d);--link:light-dark(#164687,#9fb9e8);
+--sel:light-dark(#e1e8f4,#1d2b52);--h2:light-dark(#002e7a,#d9c08a);
 --hl-amarillo:light-dark(#fff0a0,rgba(255,214,0,.30));--hl-verde:light-dark(#cdf3c6,rgba(80,200,90,.30));
---hl-azul:light-dark(#cde6ff,rgba(80,160,255,.32));--hl-rosa:light-dark(#ffd3e2,rgba(255,90,150,.30));--on-accent:light-dark(#fff,#1b0f08)}
+--hl-azul:light-dark(#cde6ff,rgba(80,160,255,.32));--hl-rosa:light-dark(#ffd3e2,rgba(255,90,150,.30));--on-accent:#021a53}
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-theme=sepia]{color-scheme:light;--bg:#f5ecd7;--ink:#3a2e20;--soft:#6a5843;--band:#5a4630;--accent:#b0461b;
+:root[data-theme=sepia]{color-scheme:light;--bg:#f5ecd7;--ink:#3a2e20;--soft:#6a5843;--band:#021a53;--accent:#cfac65;--accent-ink:#5a3d10;
 --line:#dccdab;--tint:#ece0c2;--link:#7b4a13;--sel:#e4d7b4;--h2:#5a4630;
---hl-amarillo:#f7e27a;--hl-verde:#c9e6a8;--hl-azul:#bcd8ef;--hl-rosa:#f3c3cf;--on-accent:#fff}
+--hl-amarillo:#f7e27a;--hl-verde:#c9e6a8;--hl-azul:#bcd8ef;--hl-rosa:#f3c3cf;--on-accent:#021a53}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Georgia,"Iowan Old Style","Noto Serif","Times New Roman",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--serif);overflow-x:clip}
 .ss{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 a{color:var(--link);text-underline-offset:2px}
 button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
@@ -46,25 +52,25 @@ border:1px solid rgba(255,255,255,.45);border-radius:8px;min-height:44px;padding
 -webkit-box-orient:vertical;background:transparent;border:0;text-align:left;cursor:pointer;padding:0 2px;max-height:2.5em;align-self:center}
 .avance{height:4px;background:rgba(255,255,255,.18)}
 .avance i{display:block;height:100%;width:0;background:var(--accent)}
-.portada{background:var(--band);color:var(--band-ink);padding:28px 16px 32px}
+.portada{background:var(--band);color:var(--band-ink);padding:28px 16px 32px;border-bottom:4px solid var(--accent)}
 .portada-in{max-width:760px;margin:0 auto}
-.portada .kicker{font:700 13px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
-.portada h1{font:800 clamp(30px,8vw,46px)/1.08 system-ui,sans-serif;margin:0 0 12px;color:var(--band-ink)}
+.portada .kicker{font:700 12.5px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.portada h1{font:700 clamp(30px,8vw,46px)/1.1 var(--serif);margin:0 0 12px;color:var(--band-ink)}
 .portada .sub{font-size:18px;line-height:1.45;margin:0 0 10px;opacity:.95}
 .portada .ed{font:500 14px/1.45 system-ui,sans-serif;opacity:.85;margin:0 0 14px}
 .portada .estado-version{font:500 13.5px/1.45 system-ui,sans-serif;opacity:.9;margin:-8px 0 14px}
 .portada .estado-version:empty{display:none}
 .cambios{margin:0 0 12px;padding-left:1.3em;font:400 15px/1.5 system-ui,sans-serif}
 .cambios li{margin:.3em 0}
-.forzar{position:fixed;inset:0;z-index:100;background:rgba(5,10,8,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.forzar{position:fixed;inset:0;z-index:100;background:rgba(2,10,32,.74);display:flex;align-items:center;justify-content:center;padding:16px}
 .forzar-in{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;padding:20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.forzar-in b{display:block;font:800 21px/1.25 system-ui,sans-serif;margin-bottom:8px}
+.forzar-in b{display:block;font:700 21px/1.25 var(--serif);margin-bottom:8px}
 .forzar-in p{font:400 15px/1.5 system-ui,sans-serif;margin:0 0 10px}
 .forzar-in .boton{width:100%;min-height:52px;font-size:17px}
 .fz-error{color:light-dark(#b42318,#ff9a8f);font-weight:600!important}
 body.bloqueado{overflow:hidden}
 .chip.mod{border-color:light-dark(#b45309,#f6ad55);color:light-dark(#b45309,#f6ad55)}
-.portada .nota-trabajo{font:500 15px/1.5 system-ui,sans-serif;margin:0 0 18px;padding-left:12px;border-left:3px solid var(--accent)}
+.portada .nota-trabajo{font:600 15px/1.5 system-ui,sans-serif;margin:0 0 18px;padding:10px 12px;border-left:4px solid var(--accent);background:rgba(255,255,255,.08);border-radius:0 8px 8px 0}
 .portada .privado{font:400 13.5px/1.45 system-ui,sans-serif;opacity:.85;margin:16px 0 0}
 .portada .acciones{display:flex;flex-wrap:wrap;gap:10px}
 .portada .acciones a,.portada .acciones button{font:700 16px/1 system-ui,sans-serif;min-height:48px;display:inline-flex;align-items:center;
@@ -72,9 +78,9 @@ padding:0 18px;border-radius:10px;text-decoration:none;cursor:pointer;border:0}
 .btn-1{background:var(--accent);color:var(--on-accent)}
 .btn-2{background:transparent;color:var(--band-ink);border:1px solid rgba(255,255,255,.5)!important}
 main{max-width:720px;margin:0 auto;padding:8px 16px 140px;font-size:var(--fs,17px);line-height:var(--lh,1.62)}
-main h2{font:800 calc(var(--fs,17px)*1.6)/1.12 system-ui,sans-serif;margin:56px 0 18px;color:var(--h2);padding-top:18px;border-top:4px solid var(--accent)}
+main h2{font:700 calc(var(--fs,17px)*1.6)/1.15 var(--serif);margin:56px 0 18px;color:var(--h2);padding-top:18px;border-top:4px solid var(--accent)}
 main h2#indice-general{border-top:0;margin-top:28px}
-main h3{font:700 calc(var(--fs,17px)*1.25)/1.22 system-ui,sans-serif;margin:38px 0 12px}
+main h3{font:700 calc(var(--fs,17px)*1.25)/1.24 var(--serif);color:var(--h2);margin:38px 0 12px}
 main h4{font:700 1.06em/1.28 system-ui,sans-serif;margin:28px 0 10px;color:var(--soft)}
 main p{margin:0 0 1.05em;hyphens:auto;overflow-wrap:break-word}
 main ol,main ul{padding-left:1.6em;margin:0 0 1.1em}
@@ -85,7 +91,7 @@ main code{font:.85em/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:any
 .fig-media{background:var(--tint)}
 .fig-btn{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative}
 .fig-btn img{display:block;width:100%;height:auto;min-height:120px}
-.fig-btn .lupa{position:absolute;right:10px;bottom:10px;font:700 13px/1 system-ui,sans-serif;background:rgba(15,26,23,.78);color:#fff;
+.fig-btn .lupa{position:absolute;right:10px;bottom:10px;font:700 13px/1 system-ui,sans-serif;background:rgba(2,26,83,.82);color:#fff;
 padding:8px 10px;border-radius:16px}
 figcaption{padding:10px 16px 0;font:500 15px/1.45 system-ui,sans-serif;color:var(--soft)}
 figcaption b{color:var(--ink)}
@@ -95,13 +101,13 @@ figcaption b{color:var(--ink)}
 .toc a{display:block;padding:11px 4px;text-decoration:none;color:var(--ink);line-height:1.3;font-family:system-ui,sans-serif;font-size:16px}
 .toc summary{list-style:none;display:flex;align-items:center;cursor:pointer}
 .toc summary::-webkit-details-marker{display:none}
-.toc summary::after{content:"+";font:700 22px/1 system-ui,sans-serif;color:var(--accent);padding:0 10px;min-width:40px;text-align:center}
+.toc summary::after{content:"+";font:700 22px/1 system-ui,sans-serif;color:var(--accent-ink);padding:0 10px;min-width:40px;text-align:center}
 .toc details[open] summary::after{content:"−"}
 .toc summary a{flex:1;font-weight:700}
 .toc ol{list-style:none;padding:0 0 8px 14px;margin:0}
 .toc ol a{font-size:15px;padding:8px 4px;color:var(--soft)}
 .toc ol .n4 a{padding-left:20px;font-size:14px}
-.toc .actual>a,.toc .actual>details>summary a{color:var(--accent)}
+.toc .actual>a,.toc .actual>details>summary a{color:var(--accent-ink)}
 .toc li.actual>a::before{content:"▸ "}
 .cajon{position:fixed;inset:0;z-index:40;display:none}
 .cajon.abierto{display:block}
@@ -110,24 +116,24 @@ figcaption b{color:var(--ink)}
 padding:calc(12px + env(safe-area-inset-top)) 16px 40px;box-shadow:0 0 30px rgba(0,0,0,.3)}
 .cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .cajon-cab{position:sticky;top:calc(-12px - env(safe-area-inset-top));z-index:2;background:var(--bg);margin:0 -16px;padding:8px 16px 0}
-.cab b{font:800 20px/1.2 system-ui,sans-serif}
+.cab b{font:700 20px/1.2 var(--serif)}
 .cerrar{font:600 15px/1 system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--tint);
 color:var(--ink);cursor:pointer}
 .pestanas{display:flex;gap:4px;margin:6px 0 10px;border-bottom:1px solid var(--line)}
 .pestanas button{flex:1;font:700 14px/1.2 system-ui,sans-serif;min-height:44px;padding:6px 2px;border:0;border-bottom:3px solid transparent;
 background:transparent;color:var(--soft);cursor:pointer}
-.pestanas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.pestanas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent-ink)}
 .pestanas .n{display:inline-block;min-width:1.6em;margin-left:3px;padding:1px 5px;border-radius:10px;background:var(--tint);font-size:12px}
 .fuentes-cap{font:800 14px/1.3 system-ui,sans-serif;margin:18px 0 6px;color:var(--soft)}
 .lista{list-style:none;padding:0;margin:0}
 .lista li{border-bottom:1px solid var(--line);display:flex;align-items:stretch;gap:6px}
 .item{flex:1;display:block;text-align:left;background:transparent;border:0;color:var(--ink);padding:12px 4px;cursor:pointer;
-font:400 15px/1.4 Georgia,serif}
+font:400 15px/1.4 var(--serif)}
 .item-sec{display:block;font:600 12.5px/1.3 system-ui,sans-serif;color:var(--soft);margin-bottom:3px}
 .item-ext{display:block}
 .item-nota{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--tint);white-space:pre-wrap;
 overflow-wrap:anywhere;font-family:system-ui,sans-serif;font-size:14.5px}
-.item-meta{display:block;font:600 12.5px/1.3 system-ui,sans-serif;color:var(--accent);margin-top:4px}
+.item-meta{display:block;font:600 12.5px/1.3 system-ui,sans-serif;color:var(--accent-ink);margin-top:4px}
 .perdido .item-ext{color:var(--soft);font-style:italic}
 .abrir-ext{align-self:center;font:600 13px/1 system-ui,sans-serif;padding:10px 8px;white-space:nowrap}
 .punto{display:inline-block;width:12px;height:12px;border-radius:6px;vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
@@ -147,7 +153,7 @@ box-shadow:0 -6px 20px rgba(0,0,0,.15);padding:8px 10px calc(8px + env(safe-area
 .accion .ac-tit{font:600 13px/1.3 system-ui,sans-serif;color:var(--soft);margin:0 0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .colores{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .colores button{flex:1;min-height:40px;border-radius:20px;border:2px solid var(--line);cursor:pointer;font:600 13px/1 system-ui,sans-serif;color:var(--ink)}
-.colores button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.colores button[aria-pressed=true]{border-color:var(--accent-ink);box-shadow:0 0 0 2px var(--accent-ink)}
 .colores .sin{background:var(--bg)}
 .c-amarillo{background:var(--hl-amarillo)}.c-verde{background:var(--hl-verde)}.c-azul{background:var(--hl-azul)}.c-rosa{background:var(--hl-rosa)}
 .botones{display:flex;gap:6px}
@@ -155,7 +161,7 @@ box-shadow:0 -6px 20px rgba(0,0,0,.15);padding:8px 10px calc(8px + env(safe-area
 .botones .boton .ic{font-size:18px}
 .botones .boton.x{flex:0 0 48px}
 main .sel{background:var(--sel);border-radius:4px;box-shadow:0 0 0 6px var(--sel)}
-main .fig.sel{box-shadow:none;outline:3px solid var(--accent);outline-offset:2px;background:transparent}
+main .fig.sel{box-shadow:none;outline:3px solid var(--accent-ink);outline-offset:2px;background:transparent}
 main .hl{border-radius:4px}
 main .hl-amarillo{background:var(--hl-amarillo);box-shadow:0 0 0 5px var(--hl-amarillo)}
 main .hl-verde{background:var(--hl-verde);box-shadow:0 0 0 5px var(--hl-verde)}
@@ -165,13 +171,13 @@ main .fig.hl{box-shadow:none;outline:5px solid var(--hl-amarillo);outline-offset
 main .fig.hl-verde{outline-color:var(--hl-verde)}main .fig.hl-azul{outline-color:var(--hl-azul)}main .fig.hl-rosa{outline-color:var(--hl-rosa)}
 mark.fr{color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
 mark.fr.c-amarillo{background:var(--hl-amarillo)}mark.fr.c-verde{background:var(--hl-verde)}mark.fr.c-azul{background:var(--hl-azul)}mark.fr.c-rosa{background:var(--hl-rosa)}
-mark.fr.activo{outline:2px solid var(--accent);outline-offset:1px}
-mark.fr.con-nota{text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+mark.fr.activo{outline:2px solid var(--accent-ink);outline-offset:1px}
+mark.fr.con-nota{text-decoration:underline dotted var(--accent-ink);text-decoration-thickness:2px;text-underline-offset:3px}
 main p.con-marca,main li.con-marca,main h3.con-marca,main h4.con-marca{border-left:3px solid var(--accent);padding-left:10px;margin-left:-13px}
-main h2.con-marca::before,main h3.con-marca::before,main h4.con-marca::before,main p.con-marca::before,main li.con-marca::before{content:"★ ";color:var(--accent);font-family:system-ui,sans-serif}
-main .fig.con-marca figcaption::before{content:"★ ";color:var(--accent)}
-.chip{font:700 13px/1 system-ui,sans-serif;margin-left:6px;padding:5px 9px;min-height:30px;border-radius:14px;border:1px solid var(--accent);
-background:transparent;color:var(--accent);cursor:pointer;vertical-align:middle;white-space:nowrap;text-indent:0}
+main h2.con-marca::before,main h3.con-marca::before,main h4.con-marca::before,main p.con-marca::before,main li.con-marca::before{content:"★ ";color:var(--accent-ink);font-family:system-ui,sans-serif}
+main .fig.con-marca figcaption::before{content:"★ ";color:var(--accent-ink)}
+.chip{font:700 13px/1 system-ui,sans-serif;margin-left:6px;padding:5px 9px;min-height:30px;border-radius:14px;border:1px solid var(--accent-ink);
+background:transparent;color:var(--accent-ink);cursor:pointer;vertical-align:middle;white-space:nowrap;text-indent:0}
 @keyframes destello{0%{box-shadow:0 0 0 8px var(--accent)}100%{box-shadow:0 0 0 8px transparent}}
 .destello{animation:destello 2.2s ease-out;border-radius:4px}
 .navflot{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:4px;
@@ -185,7 +191,7 @@ min-height:48px;min-width:48px;padding:0 14px;border-radius:24px;border:0;backgr
 .arriba.ver{display:inline-flex;align-items:center;justify-content:center}
 body.con-accion .arriba,body.con-lector .arriba,body.con-accion .navflot,body.con-lector .navflot{display:none!important}
 body.con-accion main,body.con-lector main{padding-bottom:260px}
-.visor{position:fixed;inset:0;z-index:50;background:rgba(5,10,8,.96);display:none;flex-direction:column}
+.visor{position:fixed;inset:0;z-index:50;background:rgba(2,10,32,.96);display:none;flex-direction:column}
 .visor.abierto{display:flex}
 .visor .cab{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;color:#eef;margin:0}
 .visor .cab span{font:500 14px/1.3 system-ui,sans-serif;flex:1}
@@ -200,8 +206,8 @@ background:transparent;color:#fff;cursor:pointer}
 .hoja-in{position:relative;width:100%;max-width:600px;max-height:90vh;max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink);
 border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 .hoja-in h3{font:700 15px/1.2 system-ui,sans-serif;margin:18px 0 8px;color:var(--soft)}
-.ed-ext{font:400 14px/1.45 Georgia,serif;color:var(--soft);margin:0 0 10px;padding:8px 10px;background:var(--tint);border-radius:8px;max-height:7.5em;overflow:auto}
-.hoja textarea{width:100%;min-height:130px;font:16px/1.5 Georgia,serif;padding:10px;border-radius:10px;border:1px solid var(--line);
+.ed-ext{font:400 14px/1.45 var(--serif);color:var(--soft);margin:0 0 10px;padding:8px 10px;background:var(--tint);border-radius:8px;max-height:7.5em;overflow:auto}
+.hoja textarea{width:100%;min-height:130px;font:16px/1.5 var(--serif);padding:10px;border-radius:10px;border:1px solid var(--line);
 background:var(--bg);color:var(--ink);resize:vertical}
 .audios{list-style:none;padding:0;margin:0 0 10px}
 .audios li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -213,15 +219,15 @@ background:var(--bg);color:var(--ink);resize:vertical}
 @keyframes latido{50%{opacity:.25}}
 .temas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .temas button{min-height:60px;border-radius:12px;border:2px solid var(--line);cursor:pointer;font:700 14px/1.2 system-ui,sans-serif;padding:6px 4px}
-.temas button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.t-auto{background:linear-gradient(135deg,#ffffff 50%,#0f1a17 50%);color:#17211e;text-shadow:0 0 4px #fff}
-.t-claro{background:#ffffff;color:#17211e}.t-sepia{background:#f5ecd7;color:#3a2e20}.t-oscuro{background:#0f1a17;color:#e6ece9}
+.temas button[aria-pressed=true]{border-color:var(--accent-ink);box-shadow:0 0 0 2px var(--accent-ink)}
+.t-auto{background:linear-gradient(135deg,#ffffff 50%,#0b1430 50%);color:#1b2233;text-shadow:0 0 4px #fff}
+.t-claro{background:#ffffff;color:#1b2233}.t-sepia{background:#f5ecd7;color:#3a2e20}.t-oscuro{background:#0b1430;color:#e8ebf2}
 .paso{display:flex;align-items:center;gap:10px}
 .paso .boton{min-width:60px;font-size:18px}
 .paso output{flex:1;text-align:center;font:700 16px/1 system-ui,sans-serif}
 .muestra{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:var(--fs,17px);line-height:var(--lh,1.62)}
 .interruptor{display:flex;align-items:center;gap:12px;min-height:48px;font:400 15px/1.35 system-ui,sans-serif;cursor:pointer}
-.interruptor input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--accent)}
+.interruptor input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--accent-ink)}
 .aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));z-index:60;max-width:min(92vw,520px);
 background:var(--band);color:var(--band-ink);padding:12px 16px;border-radius:12px;font:600 14.5px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .aviso[hidden]{display:none}
@@ -240,9 +246,9 @@ padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .lc-aviso{max-width:720px;margin:8px auto 0;padding:8px 10px;border-radius:8px;background:var(--tint);font:400 13px/1.45 system-ui,sans-serif}
 .lc-aviso[hidden]{display:none}
 main .leyendo{background:var(--tint);border-radius:4px;box-shadow:0 0 0 6px var(--tint),-12px 0 0 0 var(--accent)}
-main .fig.leyendo{box-shadow:none;outline:3px dashed var(--accent);outline-offset:3px}
+main .fig.leyendo{box-shadow:none;outline:3px dashed var(--accent-ink);outline-offset:3px}
 .pie-final{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font:400 14px/1.5 system-ui,sans-serif}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
 @media (min-width:760px){.fig{margin:32px 0}figcaption{padding:10px 0 0}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.barra,.accion,.navflot,.arriba,.lector,.hoja,.cajon,.chip,.portada .acciones,.lupa{display:none!important}
@@ -264,12 +270,12 @@ main{padding-bottom:0}.portada{background:none;color:#000}.portada h1{color:#000
 </header>
 <section class="portada" id="portada">
   <div class="portada-in">
-    <p class="kicker">Documento de trabajo · Bloque Tapantí–Macizo de la Muerte</p>
+    <p class="kicker">Propuesta de trabajo, no oficial · Bloque Tapantí–Macizo de la Muerte</p>
     <h1>Ordenar el territorio del BTMM</h1>
     <p class="sub">Plan del componente territorial</p>
-    <p class="ed">Área de Conservación Central, SINAC. Versión 1.7 del 31-12-2026.</p>
+    <p class="ed">Versión 1.8 del 31-12-2026.</p>
     <p class="estado-version" id="estado-version" aria-live="polite"></p>
-    <p class="nota-trabajo">Documento de trabajo. Propuesta técnica no oficial del componente territorial del BTMM (SINAC, Área de Conservación Central). No sustituye certificaciones registrales, estudios de título ni actos administrativos. Versión 1.7, 31-12-2026.</p>
+    <p class="nota-trabajo">Documento de trabajo. Es una propuesta de trabajo del componente territorial del BTMM (Área de Conservación Central), preparada por su responsable técnico: no es un documento oficial ni está aprobada por el SINAC, y su contenido puede cambiar con la revisión del público. No sustituye certificaciones registrales, estudios de título ni actos administrativos. Versión 1.8, 31-12-2026.</p>
     <div class="acciones">
       <a class="btn-1" href="#indice-general">Empezar a leer</a>
       <button class="btn-2 abrir-indice" type="button">Ver el índice</button>
@@ -324,18 +330,19 @@ y de la reserva biológica solo podría habilitarse por ley, y la
 Interamericana corre casi siempre pegada a los límites de trabajo, que
 excluyen su faja vial. Cada ocupación tiene una ruta que depende del
 titular y de la categoría: la estación de trucha del INCOPESCA en el
-PNLQ no tiene vía de permiso ni de concesión y su ruta es el cese
-ordenado al 31-12-2027, y el «uso conforme» de los comercios privados de
-la RFRM descansa en el visto bueno previo del SINAC que reconoce la PGR,
-sin la vía de validación de obras que la Sala Constitucional anuló en
-2025; la versión 1.2 precisa que el parámetro de fondo de ese visto
-bueno es el Plan de Ordenamiento Ambiental. En el agua, la única vía
-legal leída para captar dentro de los parques es el art. 18 bis de la
-Ley Forestal, y un aumento de caudal se tramita como una concesión
-nueva. En el uso público, la Ley 10861 de 2026 hizo de la zonificación
-una regla con multa, lo que obliga a contar con una capa de senderos
-oficiales respaldada por un acto. Y la Ley 8968, leída ahora, sostiene
-que la versión pública dé la tenencia solo en cifras agregadas.</p>
+PNLQ no tiene, según el análisis de este plan, vía de permiso ni de
+concesión, y la ruta que el plan propone es el cese ordenado al
+31-12-2027, y el «uso conforme» de los comercios privados de la RFRM
+descansa en el visto bueno previo del SINAC que reconoce la PGR, sin la
+vía de validación de obras que la Sala Constitucional anuló en 2025; la
+versión 1.2 precisa que el parámetro de fondo de ese visto bueno es el
+Plan de Ordenamiento Ambiental. En el agua, la única vía legal leída
+para captar dentro de los parques es el art. 18 bis de la Ley Forestal,
+y un aumento de caudal se tramita como una concesión nueva. En el uso
+público, la Ley 10861 de 2026 hizo de la zonificación una regla con
+multa, lo que obliga a contar con una capa de senderos oficiales
+respaldada por un acto. Y la Ley 8968, leída ahora, sostiene que la
+versión pública dé la tenencia solo en cifras agregadas.</p>
 <p>La versión 1.2 corrige diez afirmaciones y añade cinco elementos, a
 partir del cotejo de dos informes externos que el autor aprobó. Las dos
 correcciones de fondo son que los planes de manejo del PNTMM, del PNLQ y
@@ -434,6 +441,24 @@ Decide revisar los visados emitidos con la plantilla anterior solo donde
 una de sus tres citas erróneas pudo cambiar la conclusión, lo que entra
 al cronograma como dos acciones nuevas. Y deja la consulta en SIRI de la
 cola de CatastroFo para después, sin fecha.</p>
+<p>La versión 1.8 contrasta con las fuentes primarias una adenda externa
+de revisión y aplica lo que se pudo comprobar el 31-12-2026 en SINALEVI
+y en Nexus. Los visados y las certificaciones de planos se rigen desde
+el 15-05-2026 por el D. 45745-MINAE, que derogó los apartados del manual
+de 2009 donde estaban los plazos de 10 y 30 días hábiles y la vigencia
+de tres meses, así que la parte 6, el cuarto indicador y la parte 14
+pasan a sus plazos de 15 y 30 días naturales. El reglamento de las tomas
+de agua en el PNE es el D. 42548-MINAE publicado el 01-09-2020, con una
+numeración distinta del borrador que leía el plan: el mantenimiento de
+lo existente está en su art. 17 y la evaluación conjunta en su art. 23,
+no en un transitorio. Las Leyes 10963, 10970 y 10898 se cotejaron con su
+texto oficial, y la reforma del art. 32 de la LOA quedó confirmada como
+norma general, aunque no dice quién aprueba un plan específico. Se
+leyeron íntegros el voto constitucional 2025-041905, el voto 0178-F-06
+del Tribunal Agrario y la sentencia agraria de 2010 sobre la franja.
+Quedan pendientes, con la evidencia que falta, el cuadro de crecimiento
+de robles de 1997, los reglamentos de las tres leyes y la lectura
+jurídica de la cita «6.3.2.2» del nuevo decreto.</p>
 <h2 id="alcance-naturaleza-y-regla-rectora-del-plan">Alcance, naturaleza
 y regla rectora del plan</h2>
 <p>Este plan es una propuesta de trabajo del responsable de SIG, de las
@@ -461,7 +486,14 @@ parte 13, la ruta para oficializar el plan. Para el detalle jurídico de
 la tenencia, el plan remite al <strong>Plan jurídico unificado de
 consolidación</strong> de los terrenos del BTMM, del 30-12-2026, ya
 revisado con los productos catastrales de CatastroFo. Aquí solo se
-resume lo que el componente territorial necesita de ese plan.</p>
+resume lo que el componente territorial necesita de ese plan. En la
+versión 1.8 la Ley 10963 se leyó en el texto oficial de SINALEVI: es del
+22-06-2026, se publicó en el Alcance 85 a La Gaceta 122 y rige desde el
+02-07-2026, y aunque casi toda trata del Embalse Arenal, su art. 16 es
+una reforma general del art. 32 de la LOA para todas las ASP (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107434&amp;param2=151735&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+10963, SINALEVI</a>). Esa reforma no dice qué órgano aprueba un plan
+específico ni aprueba este plan por sí misma, y el plan no atribuye
+ninguna aprobación al SINAC, a la jefatura ni al autor.</p>
 <p>El plan se divide en trece partes: el marco jurídico y la evolución
 histórica con mapas por pasos; los límites; la tenencia y la
 regularización; la zonificación; el área de amortiguamiento; el control
@@ -636,20 +668,20 @@ que aportan los informes de campo sobre la franja y los robledales</h4>
 franja. Cada dato se marca según su grado de certeza.</p>
 <p><strong>Un método para probar el robledal en una fecha
 pasada.</strong> Un informe técnico del PNLQ de agosto de 2026 analizó
-si un predio privado junto a la Ruta 2, en la parte alta del bloque, cae
-en la franja de 2 km y en una zona con robles. En la inspección se
-midieron nueve <em>Quercus costaricensis</em> vivos cerca de las
-edificaciones, a unos 3 000 m de altitud según el GPS, con diámetros a
-la altura del pecho de 49,7 a 101,9 cm y alturas de 10 a 18 m, y se
-registraron bellotas maduras y regeneración (medido en campo). Con la
-tasa de crecimiento más alta publicada para la especie en Villa
-Mills–Siberia, 0,58 cm por año (aus der Beek y Sáenz 1996, Revista
-Forestal Centroamericana 5(17): 30-37), más un periodo juvenil bajo
-dosel de 31,45 años, la edad estimada es de 100 a 190 años, y de 86 a
-176 años en el escenario más rápido; el árbol más joven se habría
-establecido a más tardar hacia 1940 (inferido). La conclusión del
-informe es que ya había una población establecida de la especie en el
-sitio en 1945.</p>
+si un predio privado del bloque cae en la franja de 2 km y en una zona
+con robles. En la inspección se midieron nueve <em>Quercus
+costaricensis</em> vivos, a unos 3 000 m de altitud según el GPS, con
+diámetros a la altura del pecho de 49,7 a 101,9 cm y alturas de 10 a 18
+m, y se registraron bellotas maduras y regeneración (medido en campo).
+Con la tasa más alta del cuadro 7 de aus der Beek y Sáenz para la
+especie en Villa Mills–Siberia, clase diamétrica de 10 a 39,9 cm, 0,58
+cm por año, medida después de la intervención de 1991 en el tratamiento
+de mayor intensidad (aus der Beek y Sáenz 1996, Revista Forestal
+Centroamericana 5(17): 30-37), más un periodo juvenil bajo dosel de
+31,45 años, la edad estimada es de 100 a 190 años, y de 86 a 176 años en
+el escenario más rápido; el árbol más joven se habría establecido a más
+tardar hacia 1940 (inferido). La conclusión del informe es que ya había
+una población establecida de la especie en el sitio en 1945.</p>
 <p>La utilidad para el plan está en el método. La parte 1 ya dice que la
 derogatoria de 1973 no borró los efectos que la franja produjo mientras
 rigió, y la norma de 1945 usa un criterio de hecho, los terrenos «que
@@ -664,19 +696,39 @@ intervalo amplio y no una datación. El plan propone adoptar el
 procedimiento como ficha estándar para los casos de la franja:
 coordenadas de cada árbol, diámetro, altura, fotos, la tasa usada con su
 fuente y el intervalo de edad resultante, y buscar una calibración con
-anillos o con parcelas permanentes de la parte 7.</p>
+anillos o con parcelas permanentes de la parte 7. La versión 1.8 añade
+dos advertencias. El cuadro 9 de las actas de 1997 de los mismos
+autores, que según una adenda externa daría 0,65 cm por año para
+1993–1994, no pudo leerse porque el repositorio que lo aloja rechazó el
+acceso; por eso 0,58 ya no se llama la tasa máxima publicada, sino la
+máxima del cuadro 7 de 1996, y 0,65 no se adopta. Y la conclusión sobre
+1945 depende de la tasa: el árbol más delgado, de 49,7 cm, tenía que
+llevar al menos 81 años en 2026, lo que sin periodo juvenil exige un
+crecimiento medio de 0,61 cm por año o menos. Con 0,65 y sin periodo
+juvenil, los dos árboles más delgados, de 49,7 y 52,2 cm, habrían nacido
+hacia 1946 a 1950 y los otros siete antes de 1945; con el periodo
+juvenil de 31,45 años, los nueve serían anteriores, con el más joven
+hacia 1933 (cálculo de la versión 1.8). La edad sigue siendo un indicio
+compatible con la presencia de robles en 1945, que conviene sostener con
+fotografías aéreas, inventarios o mediciones independientes.</p>
 <p><strong>Un precedente judicial.</strong> En una finca privada de la
 RFRM, nacida de una información posesoria judicial confirmada por el
-Tribunal Agrario en 2010, la PGR se opuso alegando la franja de 2 km de
-la Interamericana y los robledales, y perdió (dato del expediente; la
-sentencia no se leyó). El plan dice en el párrafo anterior que la
-afectación de 1939 a 1973 «pesa en las oposiciones a informaciones
-posesorias». Este caso muestra que ese peso no basta por sí solo. Hace
-falta leer la sentencia para saber si la oposición cayó por falta de
-prueba del robledal, por la posesión anterior acreditada o por la
-lectura de la derogatoria, porque esa razón dice qué prueba debe llevar
-la próxima oposición. El método anterior es una respuesta posible a la
-primera de esas causas.</p>
+Tribunal Agrario en 2010, la PGR, que no se opuso en primera instancia,
+apeló alegando la franja de 2 km de la Interamericana y los robledales,
+y perdió (la sentencia se leyó íntegra en la versión 1.8). El plan dice
+en el párrafo anterior que la afectación de 1939 a 1973 «pesa en las
+oposiciones a informaciones posesorias». Este caso muestra que ese peso
+no basta por sí solo. La sentencia, leída en la versión 1.8, responde la
+pregunta que dejaba abierta la versión 1.5: la oposición no cayó por
+falta de prueba del robledal. El Tribunal sostuvo que el art. 7 de la
+Ley de Informaciones Posesorias permite titular con una posesión decenal
+anterior a la creación del ASP, que la Ley 2825 exceptuó lo que ya
+estaba bajo dominio privado y que el inciso de la franja fue derogado, y
+dio por probada una posesión anterior a la reserva forestal. Por
+inferencia, la próxima oposición tiene que discutir la fecha y la
+calidad de la posesión, no solo la presencia de robles, y el método
+anterior ayuda a probar el hecho de los robles pero no basta frente a
+esa línea de fallos.</p>
 <h4 id="la-franja-como-capa-cartográfica-vale-la-pena-trazarla-por-tramos-no-amojonarla">La
 franja como capa cartográfica: vale la pena trazarla por tramos, no
 amojonarla</h4>
@@ -760,11 +812,10 @@ reconstruida, sin efecto actual.</li>
 </ol>
 <p>El orden recomendado es por tramos: primero los tramos A y A2, en el
 sector de Ojo de Agua, donde se concentra el peso de la franja en el
-PNLQ y la RBCV y donde está el caso de los robles medidos en 2026;
-después el sector de Villa Mills, en la RFRM, donde está el precedente
-judicial; y el resto solo cuando un trámite lo pida. La capa resultante
-tiene el grado «reconstruido» de la parte 8 y no pasa a «oficial» aunque
-mejore, porque ninguna norma vigente la fija.</p>
+PNLQ y la RBCV; después el sector de Villa Mills, en la RFRM; y el resto
+solo cuando un trámite lo pida. La capa resultante tiene el grado
+«reconstruido» de la parte 8 y no pasa a «oficial» aunque mejore, porque
+ninguna norma vigente la fija.</p>
 <h4 id="lo-que-aporta-el-atlas-de-robles-a-la-prueba-del-robledal">Lo
 que aporta el atlas de robles a la prueba del robledal</h4>
 <p>El atlas «Dónde buscar robles en el BTMM», del autor (30-12-2026),
@@ -855,10 +906,19 @@ C-295-2001</a>). No se encontró ningún pronunciamiento de la PGR que
 interprete ese inciso.</p>
 <p>La segunda atribuye al <strong>voto 0178-F-06 del Tribunal
 Agrario</strong>, sobre la RFRM, una fecha de corte de la posesión
-anterior a 1951. Ese voto queda <strong>no verificado</strong>: el
-sistema Nexus devolvió error y no se halló ninguna copia (<a href="https://nexuspj.poder-judicial.go.cr/document/ext-1-0034-95909" rel="noopener noreferrer" target="_blank">intento
-en Nexus</a>). Hasta leerlo, el plan apoya la fecha de corte en la regla
-general de la PGR y no en ese voto.</p>
+anterior a 1951. Hasta la versión 1.7 ese voto quedaba no verificado,
+porque Nexus devolvía error (<a href="https://nexuspj.poder-judicial.go.cr/document/ext-1-0034-95909" rel="noopener noreferrer" target="_blank">intento
+en Nexus</a>). En la versión 1.8 se leyó íntegro y la atribución queda
+<strong>verificada con un matiz</strong> (<a href="https://nexuspj.poder-judicial.go.cr/document/sen-1-0034-333203" rel="noopener noreferrer" target="_blank">voto
+0178-F-06, Nexus</a>). El Tribunal Agrario, el 27-02-2006, confirmó que
+se improbara una información posesoria en la RFRM porque, según un
+oficio del IGN, una porción importante de la finca estaba sobre 3 000 m;
+aplicó el art. 7 de la Ley 2825 a los páramos de Talamanca y exigió
+probar que el derecho ya se había consolidado en 1961, es decir, una
+posesión anterior a 1951. El mismo voto dijo que la franja del inciso
+a), derogado en 1973, no era aplicable a ese caso. La fecha de 1951 sale
+de la cota y no de la RFRM, y el voto es un precedente del uso judicial
+del inciso e), no una certificación de su vigencia.</p>
 <p>La tercera afirma que el anexo del <strong>D.E. 42450-MINAE</strong>
 sitúa el páramo desde 3 275 m en la vertiente caribe y desde 3 300 m en
 la pacífica. Eso también queda <strong>no verificado</strong>. El anexo
@@ -1128,17 +1188,16 @@ El límite oficial puede reconstruirse a partir de los 253 vértices del
 decreto, transformados a CRTM05, pero esa capa de control está
 pendiente. La Reserva Forestal Los Santos no se dibuja porque su límite
 no está entre los insumos.</p>
-<p><strong>Adscripción del parque.</strong> Un borrador de informe
-técnico de inspección de julio de 2026 anota que la información pública
-del SINAC todavía adscribe el PNLQ al Área de Conservación Pacífico
-Central (ACOPAC) y remite a esa área para confirmar la competencia
-territorial. Este plan, como la organización actual del bloque, lo ubica
-en el ACC. El plan no cita todavía el acto que trasladó el parque al
-ACC, y sin él cualquier trámite o informe que cite una adscripción u
-otra queda expuesto. La tarea es obtener ese acto (pendientes 51 y 58)
-y, con él, pedir que se corrija la información pública que mantiene la
-adscripción anterior (no verificado: no se revisaron ni el acto ni la
-página que cita el borrador).</p>
+<p><strong>Adscripción del parque.</strong> Hay indicios, todavía sin
+comprobar en la fuente, de que alguna información pública del SINAC
+adscribe aún el PNLQ al Área de Conservación Pacífico Central (ACOPAC).
+Este plan, como la organización actual del bloque, lo ubica en el ACC.
+El plan no cita todavía el acto que trasladó el parque al ACC, y sin él
+cualquier trámite o informe que cite una adscripción u otra queda
+expuesto. La tarea es obtener ese acto (pendientes 51 y 58) y, con él,
+pedir que se corrija la información pública que mantiene la adscripción
+anterior (no verificado: no se revisaron ni el acto ni la página que
+cita el borrador).</p>
 <h3 id="designaciones-internacionales-y-hechos-posteriores-a-2006">Designaciones
 internacionales y hechos posteriores a 2006</h3>
 <p>Tres designaciones internacionales tocan el bloque, y ninguna cambia
@@ -1403,8 +1462,8 @@ de la Ley 7554) (<a href="https://costa-rica.justia.com/nacionales/leyes/ley-755
 ampliarlo, exige consultar antes a la PGR a la luz del art. 13 de la Ley
 6084, como ya advirtió el plan jurídico unificado.</p>
 <p>Las prioridades de demarcación son cuatro: los tramos de la unidad
-PNLQ-RBCV que lindan con fincas privadas o con invasiones documentadas
-(El Zapotal y San Gerardo), el borde común entre el PNTMM y la RFRM, los
+PNLQ-RBCV que lindan con fincas privadas o con ocupaciones documentadas
+en dos sectores del borde, el borde común entre el PNTMM y la RFRM, los
 tramos junto a la Interamericana y, en la RFRM, los linderos de los
 polígonos con propiedad privada.</p>
 <h3 id="colindancias-con-otras-áreas-silvestres-protegidas-y-con-el-territorio-indígena">Colindancias
@@ -1580,8 +1639,9 @@ terreno catastrado para el Estado pero nunca inscrito. La apoya un dato:
 una finca privada del parque se inscribió sobre un plano que, según el
 Diagnóstico, se traslapa por completo con uno de los planos estatales de
 2005. Este punto está por verificar con el estudio de título de esa
-finca. Los tres planos estatales de 1997 sí generaron finca, y esas
-fincas están hoy a nombre del MINAE.</p>
+finca, y no supone ninguna irregularidad de su titular. Los tres planos
+estatales de 1997 sí generaron finca, y esas fincas están hoy a nombre
+del MINAE.</p>
 <p><strong>RBCV.</strong> El mosaico da 561,60 ha del MINAE (70,8 %) en
 ocho fincas y 168,92 ha privadas en dos fincas.</p>
 <p>Cerrar la conciliación del PNLQ exige tres pasos: consultar en SIRI
@@ -1738,8 +1798,10 @@ expropiación pendientes cuyo estado actual hay que verificar (plan
 jurídico unificado).</p>
 <p><strong>Fuentes de financiamiento.</strong> La principal novedad es
 la <strong>Ley 10898</strong>, «Titularización de ingresos propios del
-SINAC», publicada en el Alcance 58 a La Gaceta 89 del 18-05-2026 según
-una copia no oficial. Añade a la Ley de Biodiversidad los arts. 36 bis,
+SINAC», del 29-04-2026, publicada en el Alcance 58 a La Gaceta 89 y
+vigente desde el 18-05-2026 según SINALEVI, cuyo texto coincide con la
+copia no oficial que se leyó antes (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107084&amp;param2=151083&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+10898, SINALEVI</a>). Añade a la Ley de Biodiversidad los arts. 36 bis,
 36 ter y 36 quater. El 36 bis faculta al SINAC a titularizar los
 ingresos propios de las ASP, como las tarifas y el canon de los
 servicios no esenciales, y destina los fondos «al desarrollo de
@@ -1768,7 +1830,10 @@ título, su avalúo solicitado y su lugar en la estrategia de compra
 <p><strong>Lo verificado y lo que falta.</strong> Los manuales de 2008 y
 de 2012 se leyeron en FAOLEX; la Ley 10898, en una copia no oficial.
 Están sin confirmar la fecha de sanción de la ley, su reglamento, la
-publicación del manual de 2012 y la vigencia del reparto del canon.</p>
+publicación del manual de 2012 y la vigencia del reparto del canon. La
+versión 1.8 confirmó en SINALEVI la fecha de la ley y su publicación;
+siguen sin confirmar su reglamento, que el transitorio pedía al MINAE
+dentro de los seis meses siguientes a la vigencia, y lo demás.</p>
 <p><strong>Capa SIG.</strong> El registro interno de predios guarda,
 para cada finca pendiente de adquisición, el área dentro de cada ASP, el
 estado del estudio de título, la fecha del plano y del título frente a
@@ -2122,15 +2187,17 @@ zonificación vale por el plan oficializado, no por la guía</h3>
 categoría de manejo se instrumentalizan «a través del Plan General de
 Manejo, la zonificación y los planes específicos de cada área silvestre
 protegida» (<a href="https://bufetedecostarica.com/wp-content/uploads/2026/08/ley-de-creacion-del-area-silvestre-protegida-paisaje-nacional-espejo-de-agua-embalse-arenal-y-fomento-de-actividades-asociadas-al-uso-sostenible-en-su-zona-de-amortiguamiento_10963.pdf" rel="noopener noreferrer" target="_blank">Ley
-10963, copia no oficial</a>). Ese texto se leyó en una copia no oficial
-y falta cotejarlo con La Gaceta. El Reglamento a la Ley de Biodiversidad
-tampoco define la zonificación ni sus categorías. El <strong>Decreto
-34433-MINAE (La Gaceta 68 del 08-04-2008)</strong> no contiene la
-palabra «zonificación». Lo que sí hace es definir el plan general de
-manejo como instrumento de planificación y base de otros instrumentos
-(art. 3 p), darle el carácter de «herramienta técnica» (art. 58) y
-atribuir al Consejo Nacional de Áreas de Conservación (CONAC) su
-aprobación «en última instancia» (art. 12 d) (<a href="https://www.acto.go.cr/wp-content/uploads/2020/04/Decreto-34433-MINAE-Reglamento-a-la-Ley-de-Biodiversidad.pdf" rel="noopener noreferrer" target="_blank">D.
+10963, copia no oficial</a>). Ese texto se leyó primero en una copia no
+oficial y en la versión 1.8 se cotejó con el texto oficial de SINALEVI
+(<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107434&amp;param2=151735&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+10963, SINALEVI</a>). El Reglamento a la Ley de Biodiversidad tampoco
+define la zonificación ni sus categorías. El <strong>Decreto 34433-MINAE
+(La Gaceta 68 del 08-04-2008)</strong> no contiene la palabra
+«zonificación». Lo que sí hace es definir el plan general de manejo como
+instrumento de planificación y base de otros instrumentos (art. 3 p),
+darle el carácter de «herramienta técnica» (art. 58) y atribuir al
+Consejo Nacional de Áreas de Conservación (CONAC) su aprobación «en
+última instancia» (art. 12 d) (<a href="https://www.acto.go.cr/wp-content/uploads/2020/04/Decreto-34433-MINAE-Reglamento-a-la-Ley-de-Biodiversidad.pdf" rel="noopener noreferrer" target="_blank">D.
 34433-MINAE, copia del ACTo</a>).</p>
 <p>Las categorías salen de dos guías técnicas del SINAC: la <strong>Guía
 para el diseño y formulación del Plan General de Manejo</strong> (2.ª
@@ -2195,16 +2262,22 @@ del plan y concordancia con los tres planes oficializados</h3>
 <strong>plan específico del componente territorial</strong> del BTMM. La
 figura tiene ahora apoyo legal expreso. El art. 16 de la <strong>Ley
 10963</strong>, que crea el Paisaje Nacional Espejo de Agua Embalse
-Arenal, reescribió el art. 32 de la LOA, que termina así: los objetivos
-de cada categoría de manejo «serán definidos por el Poder Ejecutivo y
-serán instrumentalizados a través del Plan General de Manejo, la
-zonificación y los planes específicos de cada área silvestre protegida».
-Según la copia leída, que no es oficial, la ley se sancionó el
-22-06-2026 y se publicó en el Alcance 85 a La Gaceta del 02-07-2026 (<a href="https://bufetedecostarica.com/wp-content/uploads/2026/08/ley-de-creacion-del-area-silvestre-protegida-paisaje-nacional-espejo-de-agua-embalse-arenal-y-fomento-de-actividades-asociadas-al-uso-sostenible-en-su-zona-de-amortiguamiento_10963.pdf" rel="noopener noreferrer" target="_blank">Ley
-10963, copia no oficial</a>). El texto falta cotejarlo con La Gaceta.
-Por inferencia, la frase da rango legal a la terna de instrumentos, pero
-no dice quién aprueba cada uno ni crea un instrumento para las ASP que
-no tienen PGM.</p>
+Arenal, reformó el art. 32 de la LOA, que termina así: los objetivos de
+cada categoría de manejo «serán definidos por el Poder Ejecutivo y serán
+instrumentalizados a través del Plan General de Manejo, la zonificación
+y los planes específicos de cada área silvestre protegida». Según
+SINALEVI, la ley es del 22-06-2026, se publicó en el Alcance 85 a La
+Gaceta 122 y rige desde el 02-07-2026 (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107434&amp;param2=151735&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+10963, SINALEVI</a>) (<a href="https://bufetedecostarica.com/wp-content/uploads/2026/08/ley-de-creacion-del-area-silvestre-protegida-paisaje-nacional-espejo-de-agua-embalse-arenal-y-fomento-de-actividades-asociadas-al-uso-sostenible-en-su-zona-de-amortiguamiento_10963.pdf" rel="noopener noreferrer" target="_blank">Ley
+10963, copia no oficial</a>). Por inferencia, la frase da rango legal a
+la terna de instrumentos, pero no dice quién aprueba cada uno ni crea un
+instrumento para las ASP que no tienen PGM. Con el texto oficial, la
+versión 1.8 precisa dos cosas. El art. 16 agregó al art. 32 el inciso
+h), los paisajes nacionales, y ese párrafo final, que la versión
+anterior del artículo no traía. Y la ley trata del Embalse Arenal en sus
+arts. 1 a 15, pero el plan se apoya solo en su art. 16, que es una
+reforma general de la LOA; describirla solo como una ley del Embalse
+Arenal es incompleto.</p>
 <p><strong>El amparo en cada área.</strong> En el PNTMM, el PNLQ y la
 RBCV, el plan se ampara en sus PGM oficializados por las resoluciones de
 2020 y desarrolla, para el componente territorial, las acciones que esos
@@ -2258,11 +2331,12 @@ en cambio, no consta en ninguna fuente leída, y hay que preguntarlo a la
 Secretaría Ejecutiva del SINAC (parte 13).</p>
 <p><strong>Lo verificado y lo que falta.</strong> Están verificadas en
 SINALEVI las tres resoluciones de 2020 y la de Guanacaste; el art. 32
-reformado se leyó en una copia no oficial. Falta saber si los resúmenes
-ejecutivos publicados incluyen las zonas de atención especial del PNLQ y
-la zona de amortiguamiento del PNTMM, y si el documento de 2015 que se
-cita para la RBCV es el oficializado, porque la resolución dice que ese
-plan se concluyó en 2018.</p>
+reformado se leyó en una copia no oficial y, en la versión 1.8, en el
+texto oficial de SINALEVI. Falta saber si los resúmenes ejecutivos
+publicados incluyen las zonas de atención especial del PNLQ y la zona de
+amortiguamiento del PNTMM, y si el documento de 2015 que se cita para la
+RBCV es el oficializado, porque la resolución dice que ese plan se
+concluyó en 2018.</p>
 <p><strong>Capa SIG.</strong> Hacen falta las capas oficiales de
 zonificación de los tres planes oficializados, que deben pedirse a la
 Dirección del ACC. Mientras no lleguen, las zonas que se digitalicen
@@ -2842,15 +2916,65 @@ parques sin la autorización previa de la entidad competente (<a href="https://f
 <p>El manual exige un estudio técnico que concilie el plano con la
 cartografía oficial, con los mapas del Área de Conservación y con los
 decretos vigentes, y una inspección de campo con GPS «en todos los
-casos». Fija un plazo de 10 días hábiles, o de 30 si hacen falta
-estudios adicionales, y una vigencia de tres meses. Usa sellos distintos
-para los planos que quedan fuera del ASP y para los que quedan dentro. Y
-ordena llevar un archivo independiente por ASP, ordenado por número de
-parcela (<a href="https://www.sinac.go.cr/ES/transprncia/Resoluciones/R-SINAC-037-2009%20Manual%20de%20Procedimientos%20para%20la%20Resoluci%C3%B3n%20de%20Visados%20y%20Certificaciones%20de%20Planos.pdf" rel="noopener noreferrer" target="_blank">R-SINAC-037-2009</a>).</p>
+casos». En su texto de 2009 fijaba un plazo de 10 días hábiles, o de 30
+si hacían falta estudios adicionales, y una vigencia de tres meses; esos
+apartados quedaron derogados el 15-05-2026, como explica el párrafo
+siguiente. Usa sellos distintos para los planos que quedan fuera del ASP
+y para los que quedan dentro. Y ordena llevar un archivo independiente
+por ASP, ordenado por número de parcela (<a href="https://www.sinac.go.cr/ES/transprncia/Resoluciones/R-SINAC-037-2009%20Manual%20de%20Procedimientos%20para%20la%20Resoluci%C3%B3n%20de%20Visados%20y%20Certificaciones%20de%20Planos.pdf" rel="noopener noreferrer" target="_blank">R-SINAC-037-2009</a>).</p>
+<p><strong>El régimen vigente desde el 15-05-2026: el D.
+45745-MINAE.</strong> La versión 1.8 leyó en SINALEVI el <strong>D.
+45745-MINAE, del 06-11-2025, publicado en el Alcance 57 a La Gaceta 88
+del 15-05-2026</strong>, que regula los visados y las certificaciones de
+planos en las ASP y que el CONAC aprobó en su sesión 23-2022 (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107076&amp;param2=151112&amp;param3=1" rel="noopener noreferrer" target="_blank">D.
+45745-MINAE, SINALEVI</a>). Los plazos corren según la Ley 8687 de
+notificaciones, con aviso por correo electrónico (art. 7). La solicitud
+de visado debe traer, entre otros requisitos, la geometría del plano en
+un shapefile comprimido o en un archivo CSV de vértices con su época
+(art. 10 f), y el art. 11 a) remite los planos de Los Santos y de Cerro
+Nara a la directriz SINAC-DE-372. La admisibilidad se revisa en ocho
+días; si falta algo, el interesado tiene 10 días hábiles para corregir,
+el plazo de resolución se suspende mientras tanto y, si no corrige,
+pierde el derecho al trámite según el art. 264 de la LGAP que cita el
+decreto (art. 12). La certificación se resuelve en 15 días naturales y
+la firma solo el Director Regional; el visado se resuelve en 30 días
+naturales, por oficio si se aprueba y por resolución si se rechaza,
+firmados ambos por el Director Regional (art. 13). La inspección de
+campo se hace después de la admisibilidad (art. 14). La certificación
+vale un año y el visado no vence, porque queda ligado a la presentación
+del plano en el Catastro (art. 15). El expediente se lleva foliado y en
+orden cronológico (art. 16), y solo cabe recurso contra los rechazos
+(art. 18).</p>
+<p><strong>Qué queda del manual de 2009.</strong> El art. 19 del decreto
+deroga del manual el apartado 6.3.1, de los requisitos, «incluyendo los
+sub apartados 6.3.1.1 y 6.3.2.2», y los apartados 6.3.5 y 6.3.6, que
+fijaban los plazos de 10 y 30 días hábiles y la vigencia de tres meses.
+SINALEVI, en la versión 4 de 4 del manual, marca derogados el 6.3.1, el
+6.3.1.1, el 6.3.1.2, el 6.3.2.2, el 6.3.5 y el 6.3.6 con sus
+subapartados. La cita «6.3.2.2» parece un error por 6.3.1.2, porque en
+el manual el 6.3.2.2 es el registro de control de entrega en el
+formulario SII-001 y no un requisito (inferido); su alcance lo debe
+precisar la Asesoría Legal (pendiente 17). Siguen vigentes, según
+SINALEVI, los apartados 6.3.2.1, 6.3.2.3 y 6.3.2.4, la inspección de
+campo «en todos los casos» del 6.3.3 con sus formularios y la ficha por
+parcela, el 6.3.4, la firma del Director después de la del técnico del
+6.3.7.1, y el registro de ocupantes y el expediente foliado del 6.3.8.
+Los ocho días de la admisibilidad no llevan calificativo; si corren para
+la Administración, el art. 256.1 de la LGAP los cuenta como naturales,
+porque los plazos por días de la Administración «incluyen los inhábiles»
+(<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=13231&amp;param2=153093&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+6227, SINALEVI</a>) (inferido). El decreto ya no se apoya en el art. 80
+del D. 34331-J, sino en los arts. 131 y 134 del Reglamento General del
+Registro Inmobiliario, D. 44647, que no se leyeron. Para el SIG, la
+consecuencia es que el archivo por parcela debe guardar las fechas de
+ingreso, admisibilidad, prevención, corrección y resolución, y que los
+visados anteriores y posteriores al 15-05-2026 se miden con normas
+distintas.</p>
 <p>La página de requisitos del SINAC cita además una directriz para los
 planos de la Reserva Forestal Los Santos y de la Zona Protectora Cerro
 Nara (SINAC-DE-372 de 2016), que no se leyó (<a href="https://www.sinac.go.cr/ES/tramitesconsultas/Paginas/CertificacionesyVisados.aspx" rel="noopener noreferrer" target="_blank">SINAC,
-requisitos de certificaciones y visados</a>).</p>
+requisitos de certificaciones y visados</a>). El art. 11 a) del D.
+45745-MINAE también la cita.</p>
 <p>La certificación de ubicación respecto del ASP, que sale «dentro» o
 «fuera» según el formulario que se use, compara el plano con el mapa
 oficial de límites. Es un acto de conocimiento, y ante una sobreposición
@@ -2878,12 +3002,15 @@ son los kilómetros u horas de patrullaje georreferenciado por sector y
 por trimestre, y el segundo el índice de ocurrencia por unidad de
 esfuerzo. El tercero es el porcentaje de denuncias con informe técnico
 completo y anotación en SITADA. El cuarto es el plazo medio de visados y
-certificaciones frente a los 10 o 30 días hábiles del manual, y el
-quinto el porcentaje de solicitudes de quema colindantes con criterio
-emitido a tiempo. El sexto son las hectáreas quemadas dentro del bloque
-por temporada, con su método. El séptimo es el número de informaciones
-posesorias dentro del BTMM con informe técnico entregado a la PGR dentro
-del mes legal.</p>
+certificaciones frente a los plazos del D. 45745-MINAE, 15 días
+naturales para la certificación y 30 para el visado, sin contar la
+suspensión mientras el interesado corrige (hasta la versión 1.7 se medía
+frente a los 10 o 30 días hábiles del manual de 2009, derogados el
+15-05-2026), y el quinto el porcentaje de solicitudes de quema
+colindantes con criterio emitido a tiempo. El sexto son las hectáreas
+quemadas dentro del bloque por temporada, con su método. El séptimo es
+el número de informaciones posesorias dentro del BTMM con informe
+técnico entregado a la PGR dentro del mes legal.</p>
 <h3 id="amenazas-naturales-y-cambio-climático-una-capa-propia-separada-de-los-incendios">Amenazas
 naturales y cambio climático: una capa propia, separada de los
 incendios</h3>
@@ -3060,10 +3187,7 @@ que dicen los registros de patrullaje y las alertas de 2026</h3>
 <p><strong>Lo que se encontró de los patrullajes.</strong> La tabla de
 consecutivos del PNLQ de 2026, que lleva todos los oficios e informes
 del parque, tiene 434 asientos al 30-12-2026. Unos veinte son informes
-de patrullaje o de control: patrullajes en la RBCV, en Villa Mills y sus
-cerros y en otros sectores del bloque, los del operativo de Semana
-Santa, dos controles de carretera con Fuerza Pública, actas de hallazgo
-y de decomiso, y documentos remitidos al Ministerio Público. Los
+de patrullaje o de control; su detalle operativo no se publica. Los
 archivos de esos informes no se pudieron abrir con la cuenta conectada,
 de modo que <strong>sus hallazgos no entran todavía en este
 plan</strong>: no se sabe qué encontraron, dónde ni con qué
@@ -3072,14 +3196,12 @@ esfuerzo.</p>
 la fecha, el asunto, quién remite y a quién, y un enlace, pero ningún
 campo de ubicación, de traza GPS, de esfuerzo ni de resultado. Con ella
 no se puede calcular la línea base de los dos primeros indicadores de
-esta parte. La agenda del bloque de noviembre de 2026 a diciembre de
-2027 muestra dónde se concentra el esfuerzo planificado: patrullajes
-recurrentes en la RBCV, en Villa Mills y sus cerros, y en los sitios de
-extracción estacional de diciembre, además de puestos fijos y operativos
-especiales en temporada alta. El plan propone que cada informe de
-patrullaje se cargue en el registro georreferenciado con esos campos,
-empezando por los de 2026, y que la tabla de consecutivos agregue al
-menos el sector y las coordenadas de inicio y fin.</p>
+esta parte. La planificación interna del bloque concentra el esfuerzo de
+control en ciertos sectores y temporadas; por seguridad de las
+operaciones, esta versión no los detalla. El plan propone que cada
+informe de patrullaje se cargue en el registro georreferenciado con esos
+campos, empezando por los de 2026, y que la tabla de consecutivos
+agregue al menos el sector y las coordenadas de inicio y fin.</p>
 <p><strong>Las alertas de pérdida de cobertura de 2026.</strong> Un
 análisis del autor con ForestAlert y la API de Global Forest Watch, del
 25-12-2026, cubre del 01-01 al 24-12-2026. GFW marcó 4 424 píxeles de
@@ -3139,7 +3261,11 @@ vigente del «Decreto-Ley Nº 2825 de 1961», cuando la PGR la da por no
 vigente desde 1973, con efectos pasados (parte 1); y da por hecho que
 todo terreno sobre 3 000 m está reservado al Estado, cuando el art. 7 e)
 de la Ley 2825 exige probar el páramo (parte 1). Las áreas por capa
-llevan además el signo «~», es decir, son aproximadas.</p>
+llevan además el signo «~», es decir, son aproximadas. Como los dos
+informes son de agosto de 2026, después del 15-05-2026, su trámite ya se
+regía por el D. 45745-MINAE y no por los apartados derogados del manual;
+la plantilla corregida debe citar ese decreto en los requisitos, los
+plazos, la firma y los recursos (versión 1.8).</p>
 <h3 id="el-atlas-de-robles-en-el-control-territorial">El atlas de robles
 en el control territorial</h3>
 <p>El atlas de robles de la parte 7 no es una capa de control: no
@@ -3994,35 +4120,36 @@ instrumento particular para ciertas obras en áreas ambientalmente
 frágiles (<a href="https://www.ey.com/es_ce/insights/sustainability/nuevo-reglamento-de-evaluacion-control-y-seguimiento-ambiental" rel="noopener noreferrer" target="_blank">nota
 de una consultora sobre el D. 43898</a>). Su texto primario no se leyó.
 Esto corrige lo que la parte 5 decía sobre el D. 31849.</p>
-<p><strong>El caso del bloque.</strong> Una cooperativa de
-electrificación rural de la zona coloca postes y tendido en el derecho
-de vía de la Interamericana y de un camino vecinal. La línea cambia de
-lado de la carretera, tiene tramos que tocan el PNTMM y las reservas
-forestales Los Santos y Río Macho, y pasa por áreas de protección de
-nacientes permanentes que la Dirección de Agua ya dictaminó. Estos
-hechos vienen de los expedientes del equipo y se toman como contexto. El
-análisis que sigue es inferido. Primero, la línea necesita la
-autorización del MOPT para la ruta nacional, o de la municipalidad para
-el camino cantonal, y respetar los seis metros al centro. Segundo, la
-Ley 8345 no la exime del régimen de las ASP ni del ambiental. Tercero,
-donde un poste quede dentro del polígono del PNTMM y fuera del derecho
-de vía, rige la prohibición del art. 8, inciso 14, de la Ley 6084, que
-no tiene vía de permiso. Cuarto, en la RFRM el régimen depende del
-terreno: en el PNE el art. 18 de la Ley Forestal no prevé servicios
-eléctricos, y en una finca privada con bosque cabría el permiso del art.
-19 b). Quinto, en el radio de 100 m de una naciente el art. 34 prohíbe
-la corta, no la colocación del poste en sí, de modo que la prueba
-decisiva es si hubo corta o eliminación de árboles o movimiento de
-tierra. Sexto, la potestad del nuevo art. 2 bis de la Ley 5060 es de los
-entes viales y no puede invocarla una cooperativa. Cada cruce de la vía
-debe compararse con el ancho real del derecho de vía, porque si este es
-de 20 m, un poste a más de 10 m del eje podría estar ya dentro del área.
-La Reserva Forestal Los Santos está fuera de las cuatro ASP del plan,
-pero sus tramos deben registrarse como contexto del mismo caso.</p>
+<p><strong>El caso del bloque.</strong> Un operador de distribución
+eléctrica coloca postes y tendido en el derecho de vía de la
+Interamericana y de un camino vecinal. La línea cambia de lado de la
+carretera, tiene tramos que tocan el PNTMM y las reservas forestales Los
+Santos y Río Macho, y pasa por áreas de protección de nacientes
+permanentes que la Dirección de Agua ya dictaminó. Estos hechos vienen
+de los expedientes del equipo, se toman como contexto y no están
+verificados, y no afirman que haya una infracción. El análisis que sigue
+es inferido. Primero, la línea necesita la autorización del MOPT para la
+ruta nacional, o de la municipalidad para el camino cantonal, y respetar
+los seis metros al centro. Segundo, la Ley 8345 no la exime del régimen
+de las ASP ni del ambiental. Tercero, donde un poste quede dentro del
+polígono del PNTMM y fuera del derecho de vía, rige la prohibición del
+art. 8, inciso 14, de la Ley 6084, que no tiene vía de permiso. Cuarto,
+en la RFRM el régimen depende del terreno: en el PNE el art. 18 de la
+Ley Forestal no prevé servicios eléctricos, y en una finca privada con
+bosque cabría el permiso del art. 19 b). Quinto, en el radio de 100 m de
+una naciente el art. 34 prohíbe la corta, no la colocación del poste en
+sí, de modo que la prueba decisiva es si hubo corta o eliminación de
+árboles o movimiento de tierra. Sexto, la potestad del nuevo art. 2 bis
+de la Ley 5060 es de los entes viales y no puede invocarla un operador
+eléctrico. Cada cruce de la vía debe compararse con el ancho real del
+derecho de vía, porque si este es de 20 m, un poste a más de 10 m del
+eje podría estar ya dentro del área. La Reserva Forestal Los Santos está
+fuera de las cuatro ASP del plan, pero sus tramos deben registrarse como
+contexto del mismo caso.</p>
 <p>No se encontró información pública sobre la autorización del MOPT o
-de la municipalidad, ni sobre el título de la cooperativa ante la
-ARESEP, y el trazado de la línea con su tabla de postes no está en los
-datos del equipo. Tampoco se leyó la <strong>Ley 6313</strong> sobre
+de la municipalidad, ni sobre el título del operador ante la ARESEP, y
+el trazado de la línea con su tabla de postes no está en los datos del
+equipo. Tampoco se leyó la <strong>Ley 6313</strong> sobre
 adquisiciones, expropiaciones y servidumbres del ICE.</p>
 <h3 id="líneas-de-transmisión-y-otras-obras-del-ice">Líneas de
 transmisión y otras obras del ICE</h3>
@@ -4112,9 +4239,10 @@ verificó.</p>
 <p><strong>La ley nueva.</strong> La <strong>Ley 10970</strong>, «Ley
 para garantizar pasos de fauna en infraestructuras», añadió a la LOA el
 art. 31 bis, «Obligación de garantizar la implementación de pasos de
-fauna». Según una copia no oficial, se publicó en el Alcance 118 a La
-Gaceta 168 del 07-09-2026; su fecha de sanción no se confirmó, y la del
-26-08-2026 que da uno de los informes externos tampoco (<a href="https://bufetedecostarica.com/ley-para-garantizar-pasos-de-fauna-en-infraestructuras-en-costa-rica-10970/" rel="noopener noreferrer" target="_blank">ficha
+fauna». Según SINALEVI, leído en la versión 1.8, es del 26-08-2026, se
+publicó en el Alcance 118 a La Gaceta 168 y rige desde el 07-09-2026, lo
+que confirma la fecha que daba uno de los informes externos (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=107797&amp;param2=152293&amp;param3=1" rel="noopener noreferrer" target="_blank">Ley
+10970, SINALEVI</a>; <a href="https://bufetedecostarica.com/ley-para-garantizar-pasos-de-fauna-en-infraestructuras-en-costa-rica-10970/" rel="noopener noreferrer" target="_blank">ficha
 de la Ley 10970</a>). El texto se leyó en la Redacción Final del
 expediente 23.166. Obliga a adoptar medidas para el paso seguro de la
 fauna donde se evidencie, «bajo criterio de experto», que la
@@ -4170,8 +4298,11 @@ generalizan en la versión pública, como dispone la parte 7.</p>
 <p><strong>Lo verificado y lo que falta.</strong> El texto del art. 31
 bis se leyó en la Redacción Final del expediente y la publicación en una
 copia no oficial; faltan la publicación oficial, la fecha de sanción y
-el reglamento. No se conocen registros sistemáticos de atropellos en la
-Ruta 2 dentro del bloque.</p>
+el reglamento. La versión 1.8 confirmó en SINALEVI la fecha y la
+publicación. Su Transitorio I ordena reglamentarla, sin plazo, y su
+Transitorio II da al SINAC 24 meses desde el reglamento para identificar
+los cruces; no se verificó que el reglamento exista. No se conocen
+registros sistemáticos de atropellos en la Ruta 2 dentro del bloque.</p>
 <h3 id="la-capa-sig-de-infraestructura-y-servidumbres">La capa SIG de
 infraestructura y servidumbres</h3>
 <p>La capa común que piden la tercera regla de la zonificación y el
@@ -4379,12 +4510,11 @@ trucha del INCOPESCA en el PNLQ</h3>
 «atención especial INCOPESCA» y fija en su meta 4.2 que, al 2027, la
 estación esté inactiva y sin truchas, con la situación legal definida en
 2019 y un cierre progresivo (<a href="https://www.sinac.go.cr/ES/planmanejo/Plan%20Manejo%20ACC/PN%20Los%20Quetzales%20(2018)/Plan%20General%20de%20Manejo%20Los%20Quetzales%20(2018).pdf" rel="noopener noreferrer" target="_blank">PGM
-PNLQ 2018</a>). Según el estudio interno del equipo, que se toma como
-contexto y no se verificó para este plan, la estación produjo entre 168
-000 y 600 000 alevines al año entre 2016 y 2025, el criterio legal de la
-junta directiva del INCOPESCA en su sesión 46-2025 fue verbal, y el
-estudio recomienda el cierre ordenado al 31-12-2027 con traslado fuera
-de las ASP.</p>
+PNLQ 2018</a>). Un estudio interno del equipo, que se toma como contexto
+y no se verificó para este plan, recomienda el cierre ordenado al
+31-12-2027 con traslado fuera de las ASP; sus datos de producción y de
+trámite no se publican porque no son información oficial del
+INCOPESCA.</p>
 <p><strong>Base jurídica.</strong> El terreno es PNE y dominio público.
 El art. 12 de la Ley 6084 impide otorgar permiso «para establecer otras
 instalaciones que las del Servicio» (<a href="https://costa-rica.justia.com/nacionales/leyes/ley-6084/gdoc" rel="noopener noreferrer" target="_blank">Ley
@@ -4450,12 +4580,12 @@ edificaciones privadas. Para la escuela pública, que presta un servicio
 esencial a la comunidad, la ruta más defendible sería un ajuste de
 límite por ley con estudio técnico o un traslado planificado; para el
 restaurante, la compra o la expropiación si es privado, o el cese
-ordenado si es PNE. Todo esto es inferido. La meta 4.3 está vencida y
-debe reformularse dentro de esos márgenes, porque «legalizar» una
-instalación ajena al Servicio dentro de un parque no tiene base en la
-Ley 6084. Autoridades: el SINAC, el MEP para la escuela y la
-municipalidad para la patente, esta solo con el visto bueno del
-SINAC.</p>
+ordenado si es PNE. Todo esto es inferido y no prejuzga la situación
+jurídica de quienes ocupan el terreno. La meta 4.3 está vencida y debe
+reformularse dentro de esos márgenes, porque «legalizar» una instalación
+ajena al Servicio dentro de un parque no tiene base en la Ley 6084.
+Autoridades: el SINAC, el MEP para la escuela y la municipalidad para la
+patente, esta solo con el visto bueno del SINAC.</p>
 <h3 id="régimen-de-las-fincas-privadas-de-la-rfrm-el-art.-37-de-la-loa-y-el-plan-de-ordenamiento-ambiental">Régimen
 de las fincas privadas de la RFRM: el art. 37 de la LOA y el Plan de
 Ordenamiento Ambiental</h3>
@@ -4632,11 +4762,12 @@ horizonte nominal hasta 2026, registra en uno de sus polígonos dos
 fincas estatales con el 42,11 % de la superficie y 41 parcelas privadas
 con el 54,12 %, y autoriza usos privados en la mediana intervención con
 remisión al art. 19 de la Ley Forestal (<a href="https://www.sinac.go.cr/ES/planmanejo/Plan%20Manejo%20ACC/RF%20R%C3%ADo%20Macho%20(2016)/Diagn%C3%B3sticoRFRM.pdf" rel="noopener noreferrer" target="_blank">Diagnóstico
-RFRM</a>). El caso que ilustra la ruta viene de los expedientes del
-equipo y se toma como contexto: un comercio situado en una finca privada
-de la RFRM pidió al SINAC el «uso conforme» para renovar su patente. La
-Dirección de Agua confirmó nacientes permanentes en la finca, y parte de
-las edificaciones está dentro del radio de 100 m.</p>
+RFRM</a>). La ruta se describe en general, sin referirse a ningún caso
+concreto: un comercio situado en una finca privada de la RFRM puede
+pedir al SINAC el «uso conforme» para renovar su patente, y la respuesta
+depende, entre otras cosas, de si la Dirección de Agua dictamina
+nacientes permanentes en la finca y de si alguna edificación queda
+dentro del radio de 100 m.</p>
 <p><strong>Base jurídica.</strong> El «uso conforme» no tiene un trámite
 reglado con ese nombre: no aparece en el manual R-SINAC-037-2009, como
 ya dijo la parte 6. El D. 29393-MINAE, que creó el Plan de Ordenamiento
@@ -4678,7 +4809,12 @@ confirmar el número, y la prensa confirma la acción, la mayoría y lo
 anulado (<a href="https://www.pgr.go.cr/wp-content/uploads/2026/04/RG5-2026-09012026-1.pdf" rel="noopener noreferrer" target="_blank">Boletín
 Judicial 5-2026, copia de la PGR</a>; <a href="https://delfino.cr/2025/12/sala-iv-anula-articulos-que-flexibilizaban-controles-ambientales-en-la-ley-forestal" rel="noopener noreferrer" target="_blank">Delfino,
 18-12-2025</a>; <a href="https://elmundo.cr/costa-rica/sala-iv-redefine-las-reglas-para-construir-en-areas-de-proteccion-que-cambio-realmente-con-la-ley-forestal/" rel="noopener noreferrer" target="_blank">El
-Mundo CR, 23-07-2026</a>). El texto íntegro del voto no se leyó.</p>
+Mundo CR, 23-07-2026</a>). En la versión 1.8 se leyó la sentencia
+íntegra en Nexus, que confirma el número, la fecha, la mayoría y la
+parte dispositiva; en sus considerandos la Sala aclara que lo anulado es
+«todo el artículo 33 ter», aunque la acción solo impugnaba sus párrafos
+segundo y cuarto (<a href="https://nexuspj.poder-judicial.go.cr/document/sen-1-0007-1372366" rel="noopener noreferrer" target="_blank">sentencia
+2025-041905, Nexus</a>).</p>
 <p><strong>Lo que se infiere.</strong> Para las edificaciones privadas
 existentes dentro de un área de protección, el voto cierra la vía de la
 «validación». Lo que sigue vigente del 33 bis cubre obras civiles y
@@ -4686,20 +4822,21 @@ públicas, no hospedaje ni restaurantes privados. Una nota del equipo
 advierte que el 33 ter anulado se refería a riberas y no a nacientes;
 aun así, el Transitorio II era la vía general para las obras existentes,
 y desapareció. La salvedad de los derechos adquiridos de buena fe solo
-pesaría si el negocio obtuvo una autorización de la Dirección de Agua
-mientras esas normas rigieron, entre 2022 y 2025, lo que hay que
-verificar. Un criterio desfavorable del SINAC no cierra por sí mismo el
-negocio: impide a la municipalidad renovar la patente, y la actividad
-que siga sin ella queda en manos de la municipalidad. Si hubo corta o
-cambio de uso en bosque o en un área de protección, procede la vía penal
-o la administrativa ambiental. La ruta lógica es un criterio motivado
-del SINAC, favorable, condicionado o desfavorable, y, ante edificaciones
-dentro del radio de 100 m, el cese ordenado de esa parte, con retiro o
-reubicación fuera del radio y conservación de los usos conformes en el
-resto de la finca, con plazo y plan. La acuicultura en fincas privadas
-de la RFRM está restringida por el art. 9 del D. 36782 mientras no
-exista un plan de manejo pesquero y acuícola del MINAE, y el PGM general
-de la reserva no es, en principio, ese plan.</p>
+pesaría si el comercio de que se trate obtuvo una autorización de la
+Dirección de Agua mientras esas normas rigieron, entre 2022 y 2025, lo
+que hay que verificar. Un criterio desfavorable del SINAC no cierra por
+sí mismo un comercio: impide a la municipalidad renovar la patente, y la
+actividad que siga sin ella queda en manos de la municipalidad. Como
+regla general, y no como afirmación sobre ningún caso, la corta o el
+cambio de uso en bosque o en un área de protección se tramitan por la
+vía penal o la administrativa ambiental. La ruta lógica es un criterio
+motivado del SINAC, favorable, condicionado o desfavorable, y, ante
+edificaciones dentro del radio de 100 m, el cese ordenado de esa parte,
+con retiro o reubicación fuera del radio y conservación de los usos
+conformes en el resto de la finca, con plazo y plan. La acuicultura en
+fincas privadas de la RFRM está restringida por el art. 9 del D. 36782
+mientras no exista un plan de manejo pesquero y acuícola del MINAE, y el
+PGM general de la reserva no es, en principio, ese plan.</p>
 <p><strong>Capa SIG.</strong> Cada «uso conforme» debe registrarse como
 un acto del SINAC, con su número de oficio, fecha, sentido y fundamento,
 sobre el predio del registro de CatastroFo, junto con la huella de las
@@ -4783,7 +4920,7 @@ cambio de uso, invasión de un área de protección, de páramo o de
 turbera), para que su resolución firme quede dentro de la excepción. Las
 vías administrativa y penal pueden ir juntas, y el desalojo no necesita
 esperar la sentencia. El Diagnóstico del PNLQ menciona un «asentamiento
-ilegal» y ocupaciones en El Zapotal y San Gerardo, sin fechas; no se
+ilegal» y ocupaciones en dos sectores del borde, sin fechas; no se
 conocen en el BTMM otras ocupaciones concretas con fecha, ni dictámenes
 del MINAE bajo el art. 3.</p>
 <h3 id="infraestructura-pública-y-concesiones-de-servicios-no-esenciales">Infraestructura
@@ -4978,23 +5115,44 @@ indígena cuando corresponda (<a href="https://desc.scjn.gob.mx/sites/default/fi
 2019-017397</a>).</p>
 <p><strong>El reglamento.</strong> Se leyó el texto firmado del
 17-06-2020 que publica la Dirección de Agua, con el número en blanco; un
-registro internacional lo titula D. 42548-MINAE, pero su publicación en
-La Gaceta no se confirmó. Ese texto pide al prestador probar que no hay
-alternativa y que el abastecimiento es imperioso; el AyA resuelve y el
-MINAE declara el interés público; el director del Área de Conservación
-da un permiso temporal de ingreso para estudios de al menos dos años; el
-SINAC fija las especificaciones técnicas y se pronuncia sobre el sitio
-de la toma, con apelación ante el CONAC; la SETENA otorga la viabilidad
-tras consultar al Área de Conservación; la Dirección de Agua es
-ventanilla única y recomienda el caudal, y el Ministro resuelve. Exige
-caudal ambiental aguas abajo con obras de aforo calibradas e informes
-mensuales de aforo; prohíbe el aprovechamiento maderable y el cambio de
-uso; y ordena actualizar los planes de manejo en dos años para zonificar
-las obras de abastecimiento (arts. 20 y 21). Según su art. 18, las
-mejoras, el mantenimiento y las reparaciones de tomas existentes solo
-requieren coordinar con la administración del sitio, y su Transitorio I
-dispuso que los sistemas existentes en el PNE se evaluaran en conjunto
-por el AyA, el SINAC, la SETENA y la Dirección de Agua (<a href="https://da.go.cr/wp-content/uploads/2020/07/Reglamento-Ley-9590-art-18-bis-Ley-Forestal-PNE-AGUAS-Version-18062020.pdf" rel="noopener noreferrer" target="_blank">Reglamento
+registro internacional lo titula D. 42548-MINAE. En la versión 1.8 se
+leyó en SINALEVI el texto publicado, que es el <strong>D. 42548-MINAE,
+del 06-08-2020, en el Alcance 231 a La Gaceta 220 del
+01-09-2020</strong>, con 26 artículos y sin transitorios; su numeración
+no coincide con la del borrador (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=92327&amp;param2=122200&amp;param3=1" rel="noopener noreferrer" target="_blank">D.
+42548-MINAE, SINALEVI</a>). Ese texto pide al prestador probar que no
+hay alternativa y que el abastecimiento es imperioso; el AyA resuelve y
+el MINAE declara el interés público; el director del Área de
+Conservación da un permiso temporal de ingreso para estudios de al menos
+dos años; el SINAC fija las especificaciones técnicas y se pronuncia
+sobre el sitio de la toma, con apelación ante el CONAC; la SETENA otorga
+la viabilidad tras consultar al Área de Conservación; la Dirección de
+Agua es ventanilla única y recomienda el caudal, y el Ministro resuelve.
+Exige caudal ambiental aguas abajo con obras de aforo calibradas e
+informes mensuales de aforo; prohíbe el aprovechamiento maderable y el
+cambio de uso; y ordena actualizar los planes de manejo en dos años para
+zonificar las obras de abastecimiento (arts. 20 y 21 del borrador). En
+el texto publicado, el SINAC responde sobre el sitio de la toma en 15
+días hábiles (art. 10); el art. 20 dio dos años para actualizar los
+planes, es decir, hasta el 01-09-2022; el art. 21 encarga al AyA
+asegurar el caudal ambiental y deja su monitoreo a la Dirección de Agua;
+y el art. 22 pide aforos mensuales con un informe que se entrega cada
+noviembre al Área de Conservación y a la Dirección de Agua. Según el
+<strong>art. 17</strong> publicado, las mejoras, el mantenimiento y las
+reparaciones de tomas existentes en el PNE o en ASP quedan fuera de los
+capítulos II y III y solo requieren coordinar antes con la
+administración del sitio; el art. 18 trata del PNE fuera de las ASP; el
+<strong>art. 23</strong>, y no un transitorio, dispuso que los sistemas
+existentes se evaluaran en conjunto por el AyA, el SINAC, la SETENA y la
+Dirección de Agua, con un informe del prestador dentro de los seis meses
+siguientes a la publicación; y el art. 24 pide una lista de labores de
+mantenimiento y una solicitud escrita para entrar con maquinaria, que se
+responde en tres días. La norma técnica R-SINAC-CONAC-025-2021 (La
+Gaceta 197 del 13-10-2021) desarrolla las especificaciones y los
+estudios básicos de al menos dos años, pero no regula los aumentos de
+concesiones existentes ni el mantenimiento (<a href="https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=95345&amp;param2=127253&amp;param3=1" rel="noopener noreferrer" target="_blank">R-SINAC-CONAC-025-2021,
+SINALEVI</a>). El borrador del 18-06-2020 se sigue citando solo como
+antecedente (<a href="https://da.go.cr/wp-content/uploads/2020/07/Reglamento-Ley-9590-art-18-bis-Ley-Forestal-PNE-AGUAS-Version-18062020.pdf" rel="noopener noreferrer" target="_blank">Reglamento
 de la Ley 9590, versión del 18-06-2020</a>).</p>
 <p><strong>Lo que la vía no cubre.</strong> Por inferencia, el art. 18
 bis no cubre las captaciones que no son de consumo humano (riego,
@@ -5042,23 +5200,26 @@ calibrado de caudal ambiental, y el único aforo, de 57,35 L/s, es de
 <p><strong>Lo que se infiere.</strong> El aumento es jurídicamente una
 solicitud nueva por la diferencia entre lo inscrito y lo pedido, y
 aclarar si 1,82 L/s es el total o el incremento es indispensable, porque
-define qué caudal se evalúa. Si el prestador es una ASADA con convenio o
-un acueducto público y el uso es consumo humano de agua superficial, la
-vía es el art. 18 bis, con todas sus exigencias. La concesión de 1969 es
-anterior al parque, pero el art. 18 del reglamento y su Transitorio I
-amparan el mantenimiento de lo existente, no los aumentos, y las obras
-no inscritas tendrían que evaluarse como nuevas salvo que se pruebe que
-estaban comprendidas en la concesión original. El aforo lluvioso no
-sirve para fijar el caudal disponible ni el ambiental: hace falta un
-aforo de estiaje, y la cuenca topográfica sobre la toma mostrará qué
-fracción del aporte viene de las dos ASP. Como el formulario de la
-Dirección de Agua no pide el criterio del SINAC, este plan propone una
-regla: <strong>toda solicitud de concesión con toma dentro de las cuatro
-ASP, o dentro del radio de 100 m de una naciente situada en ellas, pasa
-por el criterio técnico del SINAC antes de que la Dirección de Agua
-resuelva.</strong> La regla es una propuesta que se apoya en el régimen
-del 18 bis y en la administración del PNE por el SINAC, no en una norma
-que la imponga.</p>
+define qué caudal se evalúa. Si 1,82 L/s es el total, el incremento que
+se evalúa es de 1,29 L/s; si es el incremento, el total pedido sería de
+2,35 L/s. El plan mantiene los dos escenarios hasta que el expediente lo
+aclare. Si el prestador es una ASADA con convenio o un acueducto público
+y el uso es consumo humano de agua superficial, la vía es el art. 18
+bis, con todas sus exigencias. La concesión de 1969 es anterior al
+parque, pero el art. 17 del reglamento publicado ampara el mantenimiento
+de lo existente, no los aumentos, y su art. 23 manda evaluar lo
+existente en conjunto, y las obras no inscritas tendrían que evaluarse
+como nuevas salvo que se pruebe que estaban comprendidas en la concesión
+original. El aforo lluvioso no sirve para fijar el caudal disponible ni
+el ambiental: hace falta un aforo de estiaje, y la cuenca topográfica
+sobre la toma mostrará qué fracción del aporte viene de las dos ASP.
+Como el formulario de la Dirección de Agua no pide el criterio del
+SINAC, este plan propone una regla: <strong>toda solicitud de concesión
+con toma dentro de las cuatro ASP, o dentro del radio de 100 m de una
+naciente situada en ellas, pasa por el criterio técnico del SINAC antes
+de que la Dirección de Agua resuelva.</strong> La regla es una propuesta
+que se apoya en el régimen del 18 bis y en la administración del PNE por
+el SINAC, no en una norma que la imponga.</p>
 <p><strong>El canon.</strong> El <strong>D. 32868-MINAE</strong>,
 firmado el 24-08-2005 y leído en el texto que publica la Dirección de
 Agua, sin fecha de La Gaceta, destina el 50 % del canon de
@@ -6128,14 +6289,14 @@ describe con dos conteos de tramos interpolados que deben
 conciliarse.</p>
 <p>Los hechos que vienen de los expedientes del propio equipo (un
 informe sobre la solicitud de aumento de caudal de una naciente del
-PNLQ, el caso de un comercio de la RFRM que pidió uso conforme, el
-estudio interno sobre la estación del INCOPESCA, el tendido eléctrico de
-una cooperativa en el derecho de vía y las rutas publicadas en
-aplicaciones) se tomaron como contexto para aplicar el marco jurídico,
-no como fuentes verificadas. Las cifras de la Interamericana dentro de
-cada área y junto a sus límites son un cálculo propio del equipo sobre
-una reconstrucción incompleta. El Protocolo 001 de uso público del PNLQ,
-que no está oficializado, no se usó como fuente.</p>
+PNLQ, una solicitud de uso conforme en la RFRM, el estudio interno sobre
+la estación del INCOPESCA, el tendido eléctrico en el derecho de vía y
+las rutas publicadas en aplicaciones) se tomaron como contexto para
+aplicar el marco jurídico, no como fuentes verificadas. Las cifras de la
+Interamericana dentro de cada área y junto a sus límites son un cálculo
+propio del equipo sobre una reconstrucción incompleta. El Protocolo 001
+de uso público del PNLQ, que no está oficializado, no se usó como
+fuente.</p>
 <p>La versión pública 1.1 omite los datos que identifican los casos
 privados, los números de expediente, oficio e informe de esos casos y el
 detalle por finca, que quedan en la versión interna; tampoco nombra las
@@ -6340,6 +6501,34 @@ versión agrega un párrafo al resumen inicial y frases al final del
 pendiente 57, de las vistas del primer y del segundo trimestre y de la
 sección de cambios de fecha. No cambia ningún título ni el orden de las
 secciones.</p>
+<p><strong>Versión 1.8, 31-12-2026.</strong> Esta versión revisa una
+adenda externa sobre la versión 1.7 contra las fuentes primarias
+consultadas el 31-12-2026 en SINALEVI y en Nexus, y aplica solo lo que
+se pudo verificar. En la parte 6 suma el régimen del D. 45745-MINAE,
+vigente desde el 15-05-2026, y lo que queda del manual de 2009, cambia
+el cuarto indicador y señala que la plantilla debe citar el nuevo
+decreto. En la parte 11 reemplaza el borrador del reglamento de la Ley
+9590 por el D. 42548-MINAE publicado, con sus arts. 10, 17, 18 y 20 a
+24, y deja los dos escenarios de caudal de la naciente del PNLQ con
+solicitud de aumento. En el alcance y en las partes 3, 4 y 9 confirma
+con SINALEVI las Leyes 10963, 10898 y 10970. En la parte 1 lee el voto
+0178-F-06 y la sentencia agraria de 2010 sobre la franja, y matiza la
+tasa de 0,58 cm por año y la sensibilidad de la edad de los robles; en
+la parte 10, la sentencia 2025-041905 íntegra. En la parte 14 da el
+recuento de acciones y ajusta la tarea permanente de visados y las
+acciones 1.1.4, 1.3.2, 1.3.3, 6.1.1, 6.3.1, 6.3.3, 6.3.4, 11.1.1 y
+11.3.1, sin cambiar plazos ni la decisión del autor sobre la revisión
+selectiva de visados. En la conclusión precisa que las 14 fincas sobre 3
+000 m son prioridades de estudio y no prueba de dominio del Estado.
+Agrega subapartados a los pendientes 2, 17, 30, 33, 34, 40, 57, 59 y 62,
+sin cambiar su numeración. Como en las versiones anteriores, la versión
+pública omite los datos que identifican casos privados. Agrega un
+párrafo al resumen inicial y frases al final de párrafos, y no cambia
+ningún título ni el orden de las secciones. Para la consulta pública,
+esta versión pública generaliza además los casos concretos, los datos
+operativos de control y las referencias a documentos internos no
+publicados, y aclara al inicio que es una propuesta de trabajo y no un
+documento oficial.</p>
 <h2 id="cronograma-de-trabajo-20272030-actividades-acciones-y-gestiones-por-eje">14.
 Cronograma de trabajo 2027–2030: actividades, acciones y gestiones por
 eje</h2>
@@ -6348,8 +6537,15 @@ parte 13, pero no un cronograma de trabajo. Esta parte lo arma a pedido
 del autor. Baja a actividades y acciones las metas de la parte 13, los
 pendientes de la lista final, las catorce ideas de la versión 1.5, el
 atlas de robles y las dos evaluaciones de esta versión, la de la franja
-de 2 km y la de la aptitud forestal. No crea obligaciones nuevas. Cuando
-una acción hace falta solo porque otra depende de ella, se marca como
+de 2 km y la de la aptitud forestal. No crea obligaciones nuevas. Según
+el recuento de la versión 1.8, tiene 140 acciones codificadas en 13 ejes
+y 9 tareas permanentes, que se cuentan aparte; 47 acciones tienen un
+plazo que empieza en el primer trimestre o en enero de 2027, y 24 de
+ellas empiezan con «Pedir»; 48 acciones declaran dependencias, con 61
+vínculos en total. Una adenda externa daba 48 acciones en el primer
+trimestre; la diferencia sale, probablemente, de contar la acción
+13.3.2, que se repite en la primera semana de cada trimestre. Cuando una
+acción hace falta solo porque otra depende de ella, se marca como
 «acción de apoyo». Todas las acciones las ejecuta el autor; donde hace
 falta otra dependencia o institución, se dice qué gestión pide.</p>
 <h3 id="cómo-leer-el-cronograma">Cómo leer el cronograma</h3>
@@ -6449,11 +6645,14 @@ trámites. Tienen prioridad sobre las acciones del cronograma cuando sus
 plazos corren.</p>
 <ul>
 <li><strong>Visados y certificaciones.</strong> Calificar cada plano
-dentro de los 10 días hábiles del manual R-SINAC-037-2009, o de 30 si
-hacen falta estudios adicionales, y cargarlo en el archivo por parcela
-(parte 6). Gestión: inspección con guardaparques cuando el manual la
-exige; remisión a la Asesoría Legal del ACC cuando no procede el visado
-automático.</li>
+dentro de los plazos del D. 45745-MINAE, que desde el 15-05-2026
+reemplazan los del manual R-SINAC-037-2009: admisibilidad en ocho días,
+certificación en 15 días naturales y visado en 30 días naturales, sin
+contar la suspensión mientras el interesado corrige, y cargarlo en el
+archivo por parcela (parte 6). Gestión: inspección de campo con
+guardaparques después de la admisibilidad, que prevén el art. 14 del
+decreto y el apartado 6.3.3 del manual, aún vigente; remisión a la
+Asesoría Legal del ACC cuando no procede el visado automático.</li>
 <li><strong>Consultas de FONAFIFO.</strong> Responder dentro de los 10
 días naturales del art. 8.2.7 de su manual si el inmueble está en
 trámite de compra o de expropiación, con el informe de tenencia (parte
@@ -6512,7 +6711,10 @@ Nacional para los números de La Gaceta que no tengan texto cargado.</li>
 agraria de 2010 sobre la franja (pendientes 2 y 59). Plazo: T2 2027
 (cronograma). Gestión: correo a la Asesoría Legal del ACC para que los
 consulte en el sistema del Poder Judicial, o solicitud formal al
-Tribunal Agrario si no están publicados.</li>
+Tribunal Agrario si no están publicados. Las dos sentencias se leyeron
+íntegras en el sistema del Poder Judicial el 31-12-2026 (versión 1.8);
+queda pedir a la Asesoría Legal su lectura jurídica si se van a citar en
+un acto.</li>
 <li><strong>1.1.5</strong> Leer la página 84 del anexo del D. 42450 y la
 ficha del D. 43437 (pendientes 3 y 4). Plazo: T2 2027 (cronograma).
 Gestión: búsqueda propia.</li>
@@ -6561,12 +6763,17 @@ interna con la jefatura del BTMM para que el equipo la use en las
 inspecciones.</li>
 <li><strong>1.3.2</strong> Ajustar la ficha a la razón por la que no
 prosperó la oposición de la sentencia agraria de 2010. Plazo: T3 2027
-(cronograma). Gestión: ninguna. Depende de: 1.1.4.</li>
+(cronograma). Gestión: ninguna. Depende de: 1.1.4. Esa razón ya se
+conoce (versión 1.8): la posesión decenal probada antes del ASP y la
+excepción del dominio privado de la Ley 2825, así que la ficha debe
+sumar la prueba de la fecha y la calidad de la posesión.</li>
 <li><strong>1.3.3</strong> Buscar una calibración de diámetro y edad
-para <em>Q. costaricensis</em>, con anillos o con parcelas permanentes.
-Plazo: T3 2027 (cronograma). Gestión: correo a las escuelas de ciencias
-forestales del ITCR, de la UNA y de la UCR para preguntar por estudios
-existentes; reunión virtual con quien responda.</li>
+para <em>Q. costaricensis</em>, con anillos o con parcelas permanentes,
+y una copia legible del cuadro 9 de las actas de 1997 de aus der Beek y
+Sáenz (pendiente 62). Plazo: T3 2027 (cronograma). Gestión: correo a las
+escuelas de ciencias forestales del ITCR, de la UNA y de la UCR para
+preguntar por estudios existentes; reunión virtual con quien
+responda.</li>
 <li><strong>1.3.4</strong> Revisar en herbario las etiquetas datadas
 útiles para fechar robledales en el corredor (el pliego de 1967 del km
 68 y las colectas históricas de Santa María de Dota). Plazo: 2028
@@ -6842,7 +7049,10 @@ ninguna.</li>
 <ul>
 <li><strong>6.1.1</strong> Poner en marcha el registro de visados,
 denuncias y patrullajes. Plazo: T1 2027 (parte 13). Gestión:
-coordinación interna con la jefatura para fijar los campos mínimos.</li>
+coordinación interna con la jefatura para fijar los campos mínimos. Para
+los visados, los campos mínimos incluyen las fechas de ingreso,
+admisibilidad, prevención, corrección y resolución, para medir los
+plazos del D. 45745-MINAE (versión 1.8).</li>
 <li><strong>6.1.2</strong> Proponer que la tabla de consecutivos del
 PNLQ agregue al menos el sector y las coordenadas de inicio y fin.
 Plazo: T1 2027 (parte 6). Gestión: correo a la jefatura del BTMM con la
@@ -6874,7 +7084,9 @@ administra el SATIF para pedir sus umbrales y estaciones (pendiente
 <ul>
 <li><strong>6.3.1</strong> Corregir las tres citas erróneas de la
 plantilla de visado (pendiente 57). Plazo: enero de 2027 (cronograma).
-Gestión: correo a la jefatura del BTMM con la plantilla corregida.</li>
+Gestión: correo a la jefatura del BTMM con la plantilla corregida. La
+corrección incluye pasar las citas de procedimiento al D. 45745-MINAE
+(versión 1.8).</li>
 <li><strong>6.3.2</strong> Revisar los visados ya emitidos con la
 plantilla anterior solo donde una de sus tres citas erróneas pudo
 cambiar la conclusión. Decidido por el autor el 31-12-2026. Gestión: la
@@ -6885,13 +7097,16 @@ como afectación vigente o en que todo terreno sobre 3 000 m es del
 Estado. La cita equivocada del decreto del PNLQ se corrige, pero por sí
 sola no cambia la conclusión de un visado (inferido). Plazo: T1 2027
 (cronograma). Gestión: coordinación interna para reunir los expedientes
-y la tabla de consecutivos.</li>
+y la tabla de consecutivos. Cada visado listado se anota con la norma de
+procedimiento que regía en su fecha, el manual de 2009 completo antes
+del 15-05-2026 y el D. 45745-MINAE desde entonces, sin ampliar por eso
+la revisión que decidió el autor en la acción 6.3.2 (versión 1.8).</li>
 <li><strong>6.3.4</strong> Para cada visado marcado, rehacer el análisis
 con el criterio de la parte 1 y, si la conclusión cambia, remitir un
-informe de revisión. Plazo: T2 2027 (cronograma). Gestión: oficio a la
-Asesoría Legal del ACC con los informes, para que indique el efecto
-sobre el visado y si hay que comunicarlo a la persona interesada.
-Depende de: 6.3.3.</li>
+informe de revisión, con la norma de procedimiento que regía en su
+fecha. Plazo: T2 2027 (cronograma). Gestión: oficio a la Asesoría Legal
+del ACC con los informes, para que indique el efecto sobre el visado y
+si hay que comunicarlo a la persona interesada. Depende de: 6.3.3.</li>
 </ul>
 <p><strong>6.4 Incendios, amenazas y minería (P2).</strong></p>
 <ul>
@@ -7078,7 +7293,9 @@ ninguna.</li>
 <ul>
 <li><strong>11.1.1</strong> Aplicar la regla de que toda solicitud de
 concesión con toma en las ASP pase por el criterio del SINAC. Plazo: T1
-2027 (parte 13). Gestión: oficio a la Dirección de Agua.</li>
+2027 (parte 13). Gestión: oficio a la Dirección de Agua. El oficio cita
+el D. 42548-MINAE publicado (arts. 10, 17 y 22 a 24) y no el borrador de
+2020 (versión 1.8).</li>
 <li><strong>11.1.2</strong> Pedir las direcciones de los servicios de
 concesiones, pozos y nacientes y las zonas de recarga (pendiente 35).
 Plazo: T1 2027 (cronograma). Gestión: correo a la Dirección de Agua, al
@@ -7096,7 +7313,9 @@ oficio al ICE y a la Dirección de Agua.</li>
 <ul>
 <li><strong>11.3.1</strong> Armar el registro de puntos de agua de las
 cuatro ASP. Plazo: 31-12-2027 (parte 13). Gestión: ninguna. Depende de:
-11.1.2.</li>
+11.1.2. Para cada toma que entre en el D. 42548-MINAE, el registro anota
+si llegó el informe anual de aforos de noviembre del art. 22 y el
+informe de evaluación del art. 23 (versión 1.8).</li>
 <li><strong>11.3.2</strong> Delimitar el área de influencia hídrica del
 PNLQ y la RBCV. Plazo: 31-12-2027 (parte 13). Gestión: ninguna. Depende
 de: 11.3.1.</li>
@@ -7436,12 +7655,18 @@ participación documentada; si no, en el primer semestre de 2028
 <p>El hallazgo sobre el páramo cambia el orden de prioridades del
 componente territorial. Antes, la tarea más urgente parecía ser
 inscribir los grandes polígonos sin finca. Ahora aparece una lista corta
-de 14 fincas inscritas sobre terreno que la ley protege desde 1961,
-concentradas en la unidad PNLQ-RBCV, donde además casi un tercio del
-área estuvo en la franja vial de 1939 a 1973. Allí coinciden las dos
-afectaciones históricas, la actualización de su plan de manejo, que se
-está terminando, y la meta registral de 2027. Por eso la unidad
-PNLQ-RBCV debe ser el laboratorio del plan.</p>
+de 14 fincas inscritas con parte de su área sobre la cota de 3 000 m,
+que la ley de 1961 protege donde hay páramo, concentradas en la unidad
+PNLQ-RBCV, donde además casi un tercio del área estuvo en la franja vial
+de 1939 a 1973. Allí coinciden las dos afectaciones históricas, la
+actualización de su plan de manejo, que se está terminando, y la meta
+registral de 2027. Por eso la unidad PNLQ-RBCV debe ser el laboratorio
+del plan. Esos 14 registros, con el modelo de elevación, fijan
+prioridades de estudio y no prueban por sí mismos que el terreno sea del
+Estado: cada uno necesita altimetría de terreno, constatación del páramo
+y estudio de título, y el voto 0178-F-06 muestra que la pregunta
+judicial es si la posesión se había consolidado antes de 1961 (versión
+1.8).</p>
 <p>Lo que convierte esa prioridad en algo defendible no es una norma
 nueva, sino la calidad de la prueba. Hacen falta una altimetría de
 terreno en lugar de un modelo de superficie, la constatación de la
@@ -7555,8 +7780,10 @@ detalle.</p>
 SCIJ, el texto de la Ley 5385 de 1973, la parte final de la Ley 9036
 (desde el art. 82) y la fecha de publicación de la Ley 2825.</p></li>
 <li><p>El texto íntegro del voto 0178-F-06 del Tribunal Agrario y de los
-demás fallos que cita el informe externo sobre la cota de 3 000
-m.</p></li>
+demás fallos que cita el informe externo sobre la cota de 3 000 m.
+Versión 1.8: (2.a) resuelto, el voto 0178-F-06 se leyó íntegro en Nexus
+(parte 1); (2.b) abierto, los demás fallos: hace falta la lista de
+números que cita el informe externo y su texto en Nexus.</p></li>
 <li><p>La página 84 del anexo del D.E. 42450-MINAE, para saber si fija
 el páramo en 3 275 y 3 300 m, y la ficha del decreto en
 SINALEVI.</p></li>
@@ -7610,7 +7837,16 @@ art. 227 del Código Penal; la fecha de la Ley 10021; y las cifras de
 SITADA y de incendios por Área de Conservación.</p></li>
 <li><p>La Directriz SINAC-DE-372 de 2016, la resolución
 R-SINAC-CONAC-04-2012 y la vigencia del manual de visados de 2009 frente
-al Reglamento General del Registro Inmobiliario (D. 44647).</p></li>
+al Reglamento General del Registro Inmobiliario (D. 44647). Versión 1.8:
+(17.a) resuelto en parte, el D. 45745-MINAE derogó desde el 15-05-2026
+los apartados 6.3.1, 6.3.5 y 6.3.6 del manual, y SINALEVI marca también
+derogados el 6.3.1.1, el 6.3.1.2 y el 6.3.2.2 (parte 6); (17.b) abierto,
+la cita «6.3.2.2» del art. 19 del decreto: hace falta el texto de La
+Gaceta del Alcance 57 a La Gaceta 88 del 15-05-2026, para saber si el
+error está en el decreto o en la transcripción, y un criterio de la
+Asesoría Legal sobre su alcance; (17.c) abierto, la directriz
+SINAC-DE-372, que el art. 11 a) del decreto también cita, la resolución
+de 2012 y los arts. 131 y 134 del D. 44647, que no se leyeron.</p></li>
 <li><p>Los PDF primarios de los informes de la CGR
 DFOE-SOS-SGP-00002-2026, DFOE-SOS-IAD-00004-2025 y
 DFOE-SOS-RF-00006-2026.</p></li>
@@ -7659,7 +7895,7 @@ distribución, a las áreas ambientalmente frágiles y a la consulta al
 el art. 19 b) de la Ley Forestal frente al PNE y sobre líneas eléctricas
 en ASP, incluido el C-153-2023.</p></li>
 <li><p>La autorización del MOPT o de la municipalidad bajo el art. 19 de
-la Ley 5060 y el título ante la ARESEP de la cooperativa que coloca el
+la Ley 5060 y el título ante la ARESEP del operador que coloca el
 tendido en el derecho de vía, y el trazado de su línea con la tabla de
 postes.</p></li>
 <li><p>El inventario de torres y antenas dentro de las cuatro ASP, con
@@ -7672,9 +7908,12 @@ de la acción de inconstitucionalidad admitida contra ese decreto; y el
 texto vigente del art. 154 de la Ley General de la Administración
 Pública.</p></li>
 <li><p>El texto íntegro del voto 2025-041905 y la confirmación de su
-número en Nexus; y si el comercio de la RFRM que pidió uso conforme
-obtuvo alguna autorización de la Dirección de Agua entre 2022 y
-2025.</p></li>
+número en Nexus; y, en cada solicitud de uso conforme en la RFRM, si el
+comercio obtuvo alguna autorización de la Dirección de Agua entre 2022 y
+2025. Versión 1.8: (30.a) resuelto, la sentencia 2025-041905 se leyó
+íntegra en Nexus y su número quedó confirmado (parte 10); (30.b) sigue
+abierta esa consulta, que se hace caso por caso ante la Dirección de
+Agua.</p></li>
 <li><p>La situación registral del terreno de la escuela y del
 restaurante dentro del PNLQ, y la de la servidumbre del ICE en el PNLQ
 frente a la antigua Reserva Forestal Los Santos.</p></li>
@@ -7682,9 +7921,9 @@ frente a la antigua Reserva Forestal Los Santos.</p></li>
 vencimiento de la moratoria; cualquier acción contra las Leyes 9577,
 10000 o 10489; los dictámenes técnicos del MINAE bajo el art. 3 de la
 Ley 9577 para el BTMM; el texto y la pena de los arts. 225 a 229 del
-Código Penal; las ocupaciones concretas de El Zapotal y San Gerardo con
-sus fechas; un dictamen de la PGR sobre los usos que puede mantener el
-dueño no indemnizado dentro de un parque nacional; y el voto
+Código Penal; las ocupaciones concretas que menciona el Diagnóstico del
+PNLQ, con sus fechas; un dictamen de la PGR sobre los usos que puede
+mantener el dueño no indemnizado dentro de un parque nacional; y el voto
 5857-04.</p></li>
 <li><p>La vigencia de los arts. 146, 149 y 150 de la Ley de Aguas; la
 publicación y el texto final del reglamento de la Ley 9590; los
@@ -7693,11 +7932,22 @@ Ambiente que exige el art. 18 bis; el reglamento de concesiones de la
 Dirección de Agua y su procedimiento de consulta al SINAC; el
 instrumento ambiental que corresponde a una captación pequeña; la
 vigencia del reparto del canon del D. 32868 y lo que llega al ACC; y el
-D. 42582-S-MINAE.</p></li>
+D. 42582-S-MINAE. Versión 1.8: (33.a) resuelto, la publicación y el
+texto final del reglamento de la Ley 9590, que es el D. 42548-MINAE del
+Alcance 231 a La Gaceta 220 del 01-09-2020 (parte 11); (33.b) abierto,
+lo demás de este punto y si los prestadores con tomas en el BTMM
+entregaron el informe de evaluación del art. 23 y los informes de aforo
+de noviembre del art. 22: hace falta revisar los oficios recibidos por
+el Área de Conservación.</p></li>
 <li><p>Para la naciente del PNLQ con solicitud de aumento de caudal, si
 los 1,82 L/s son el total o el incremento, si el acueducto tiene
 convenio con el AyA, un aforo de estiaje y la cuenca topográfica sobre
-la toma.</p></li>
+la toma. Versión 1.8: siguen abiertos; el plan mantiene los dos
+escenarios, un incremento de 1,29 L/s si 1,82 es el total, o un total de
+2,35 L/s si 1,82 es el incremento, y hace falta el formulario de la
+solicitud o un oficio aclaratorio de la Dirección de Agua, además de
+saber si el prestador entró en la evaluación del art. 23 del D.
+42548-MINAE.</p></li>
 <li><p>Las URL de los servicios WMS y WFS de concesiones, pozos y
 nacientes de la Dirección de Agua, del AyA y del SENARA; las zonas de
 recarga oficializadas en el SINIGIRH; el manual del AyA para delimitar
@@ -7737,7 +7987,15 @@ su mecanismo se aplica a este plan, y su fecha exacta (punto
 50).</p></li>
 <li><p>La publicación oficial de las Leyes 10963, 10970 y 10898, leídas
 en copias no oficiales; la fecha de sanción de las Leyes 10970 y 10898;
-y la existencia de los reglamentos de esas dos leyes.</p></li>
+y la existencia de los reglamentos de esas dos leyes. Versión 1.8:
+(40.a) resuelto, SINALEVI da la Ley 10963 del 22-06-2026 (Alcance 85 a
+La Gaceta 122, vigente desde el 02-07-2026), la Ley 10970 del 26-08-2026
+(Alcance 118 a La Gaceta 168, vigente desde el 07-09-2026) y la Ley
+10898 del 29-04-2026 (Alcance 58 a La Gaceta 89, vigente desde el
+18-05-2026); (40.b) abierto, los reglamentos: el de la Ley 10898, que su
+transitorio pedía en seis meses; el de la Ley 10970, sin plazo; y el que
+el Transitorio V de la Ley 10963 pide en seis meses. Hace falta buscar
+en SINALEVI y en La Gaceta los decretos que los emitan.</p></li>
 <li><p>La fecha de publicación del manual R-SINAC-CONAC-23-2012, la
 estrategia de compra de cada ASP si existe, los avalúos o valores de
 referencia de las fincas pendientes de pago y cualquier expediente de
@@ -7852,18 +8110,24 @@ plan sostiene lo contrario en los tres puntos (parte 1). Falta decidir
 la corrección de la plantilla y si conviene revisar los visados ya
 emitidos con ella. La versión 1.7 recoge la decisión del autor:
 revisarlos solo donde la cita errónea pudo cambiar la conclusión
-(acciones 6.3.2 a 6.3.4).</p></li>
-<li><p>Adscripción del PNLQ: un borrador de informe de 2026 cita
-información pública del SINAC que adscribe el parque al ACOPAC, mientras
-el plan lo ubica en el ACC. Falta el acto de traslado y la página
-pública que cita el borrador. Lo complementa el punto 51.</p></li>
+(acciones 6.3.2 a 6.3.4). (57.a) Versión 1.8: además de las tres citas,
+la plantilla debe citar el D. 45745-MINAE en el procedimiento de los
+visados posteriores al 15-05-2026; hace falta ver la plantilla en uso y
+si los informes de agosto de 2026 midieron sus plazos con los apartados
+derogados del manual.</p></li>
+<li><p>Adscripción del PNLQ: hay indicios de que información pública del
+SINAC adscribe el parque al ACOPAC, mientras el plan lo ubica en el ACC.
+Faltan el acto de traslado y ubicar esa página pública. Lo complementa
+el punto 51.</p></li>
 <li><p>El texto de la sentencia del Tribunal Agrario de 2010 en la que
 no prosperó la oposición de la PGR por la franja y los robledales en una
 finca privada de la RFRM, y la razón del fallo, que matiza la frase de
 la parte 1 según la cual esa afectación «pesa en las oposiciones»; y los
 votos 2010-13099, 2024-036952, 11346-06 y 13367-12 de la Sala
-Constitucional, citados para el caso de la escuela sin leerlos
-íntegros.</p></li>
+Constitucional, citados para el caso de la escuela sin leerlos íntegros.
+Versión 1.8: (59.a) resuelto, la sentencia se leyó íntegra y la razón
+quedó explicada en la parte 1; (59.b) siguen abiertos esos votos de la
+Sala Constitucional: hace falta su texto en Nexus.</p></li>
 <li><p>Un sector del borde de la RFRM con casos de corta y ocupación en
 2018 y 2026: el régimen de cada sitio frente al límite de la reserva y
 al de una zona protectora vecina, porque los documentos de los dos casos
@@ -7875,7 +8139,12 @@ plan.</p></li>
 patrullaje y control de 2026 enlazados desde la tabla de consecutivos y
 los reportes semanales, que no se pudieron abrir; los textos firmados de
 tres informes técnicos del PNLQ de 2026; y tres informes de noviembre de
-2026 que la agenda del bloque nombra.</p></li>
+2026 que la agenda del bloque nombra. (62.a) Versión 1.8: el cuadro 9,
+en la página 155, de las actas de 1997 de aus der Beek y Sáenz, porque
+el repositorio que las aloja rechazó el acceso; hace falta una copia
+legible del PDF o del volumen impreso, por ejemplo en la biblioteca del
+CATIE, para confirmar si da 0,65 cm por año y para qué clase y periodo
+(parte 1).</p></li>
 <li><p>La franja de 2 km: la existencia, en el fondo de la Dirección de
 Parques Nacionales del Archivo Nacional, en los archivos del MOPT y en
 el IGN, de planos de trazado, hojas topográficas o fotografías aéreas
@@ -7980,18 +8249,25 @@ CRTM05.</p>
 o disputan tierras, ocupan terrenos, operan obras o publican rutas. Los
 productos internos del equipo del BTMM se identifican como tales, y los
 hechos que vienen de sus expedientes (la solicitud de aumento de caudal
-de una naciente del PNLQ, el comercio de la RFRM que pidió uso conforme,
-la estación del INCOPESCA, el tendido eléctrico y las rutas publicadas)
-se usan como contexto, no como fuente verificada. El Protocolo 001 de
-uso público del PNLQ no está oficializado y no se usó como fuente. La
+de una naciente del PNLQ, una solicitud de uso conforme en la RFRM, la
+estación del INCOPESCA, el tendido eléctrico y las rutas publicadas) se
+usan como contexto, no como fuente verificada. El Protocolo 001 de uso
+público del PNLQ no está oficializado y no se usó como fuente. La
 redacción se hizo con apoyo de un asistente de inteligencia artificial,
 que sintetizó las notas y los insumos. El contenido debe revisarlo el
 autor del plan antes de cualquier uso oficial. Los informes técnicos y
 de patrullaje de la versión 1.5 se usan con su grado de certeza, y
 varios datos vienen de notas de trabajo y no del documento firmado, como
-se indica en cada caso.</p>
+se indica en cada caso. La versión 1.8 se apoya en la lectura con
+navegador, el 31-12-2026, de SINALEVI (Leyes 10963, 10970, 10898 y 6227,
+la LOA, el D. 45745-MINAE, el manual R-SINAC-037-2009, el D. 42548-MINAE
+y la norma técnica R-SINAC-CONAC-025-2021) y de Nexus (la sentencia
+2025-041905, el voto 0178-F-06 y la sentencia agraria de 2010), y trata
+la adenda externa y la revisión que la acompaña como pistas que se
+verificaron una por una; lo que no se pudo leer queda en los pendientes
+con la evidencia que falta.</p>
 </main>
-<footer class="pie-final"><p>Documento de trabajo del componente territorial del BTMM (SINAC, Área de Conservación Central). Las anotaciones se guardan solo en el navegador de quien las hace; esta página no envía datos a ningún servidor.</p></footer>
+<footer class="pie-final"><p>Propuesta de trabajo del componente territorial del BTMM (Área de Conservación Central): no es un documento oficial ni está aprobada por el SINAC. Las anotaciones se guardan solo en el navegador de quien las hace; esta página no envía datos a ningún servidor.</p></footer>
 
 <button class="arriba" id="arriba" type="button" aria-label="Volver al índice">↑ Índice</button>
 
@@ -8161,7 +8437,7 @@ se indica en cada caso.</p>
 </div>
 
 <p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
-<script type="application/json" id="datos-version">{"version": "1.7", "fecha": "31-12-2026", "cambios": ["Aplica los cinco cambios de fecha del cronograma que aceptó el autor: páramo de PNLQ-RBCV al 31-03-2028, hoja de costos al segundo trimestre de 2027, estudios de título de las 14 fincas entre 2027 y 2028, comunicación a FONAFIFO entre 2027 y 2028 y presentación al Comité Técnico-Científico condicionada a la participación.", "Agrega la revisión de los visados emitidos con la plantilla anterior solo donde la cita errónea pudo cambiar la conclusión (acciones 6.3.2 a 6.3.4) y deja la consulta en SIRI para después, sin fecha."]}</script>
+<script type="application/json" id="datos-version">{"version": "1.8", "fecha": "31-12-2026", "cambios": ["Pasa los visados y las certificaciones al régimen del D. 45745-MINAE, vigente desde el 15-05-2026, que derogó los plazos y la vigencia del manual de 2009, y ajusta el cuarto indicador, la tarea permanente de visados y las acciones 6.1.1 y 6.3.1 a 6.3.4.", "Reemplaza el borrador del reglamento de las tomas de agua por el D. 42548-MINAE publicado (arts. 17, 22, 23 y 24), mantiene los dos escenarios de caudal de la naciente del PNLQ con solicitud de aumento y confirma en SINALEVI las Leyes 10963, 10970 y 10898.", "Incorpora la lectura íntegra del voto 2025-041905 y de dos sentencias del Tribunal Agrario, matiza la tasa de crecimiento de los robles, da el recuento de la parte 14 y agrega subapartados a pendientes sin cambiar su numeración.", "Revisa la página para la consulta pública: generaliza los casos concretos y los datos operativos, aclara que es una propuesta de trabajo no oficial, y adopta colores y tipografía cercanos a la identidad gráfica del Gobierno de Costa Rica, sin escudo ni logos."]}</script>
 
 <script>
 'use strict';
