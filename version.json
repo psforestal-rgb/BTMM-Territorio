@@ -1,7 +1,8 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "fecha": "31-12-2026",
   "cambios": [
-    "Agrega cinco elementos: humedales, turberas y páramo ecológico; cuenca del río Reventazón; amenazas naturales y cambio climático; minería como capa de alerta; y pago por servicios ambientales."
+    "Agrega los últimos cinco elementos: pueblos indígenas; colindancias con áreas vecinas; capacidades, presupuesto e indicadores; patrimonio histórico y arqueológico (la capa de sitios no se publica); y designaciones internacionales.",
+    "Agrega el estado de los planes reguladores y una regla de cierre y restauración de terrenos recuperados."
   ]
 }
