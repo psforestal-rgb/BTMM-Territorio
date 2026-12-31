@@ -1,8 +1,8 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "fecha": "31-12-2026",
   "cambios": [
-    "Agrega los últimos cinco elementos: pueblos indígenas; colindancias con áreas vecinas; capacidades, presupuesto e indicadores; patrimonio histórico y arqueológico (la capa de sitios no se publica); y designaciones internacionales.",
-    "Agrega el estado de los planes reguladores y una regla de cierre y restauración de terrenos recuperados."
+    "Incorpora los hallazgos de los informes técnicos y de patrullaje del equipo de 2026: una cola de verificación de las alertas de pérdida de cobertura y un registro georreferenciado de patrullajes (parte 6), un método para probar el robledal por la edad de los robles y un precedente judicial sobre la franja (parte 1), y una franja de verificación junto al límite de trabajo (parte 2).",
+    "Agrega una capa de conflictos con fauna (parte 5), una de especies invasoras en el derecho de vía y el páramo como vacío de datos (parte 7), un anexo de los informes revisados y los pendientes 57 a 62. Los informes de patrullaje de 2026 no se pudieron abrir y sus hallazgos todavía no entran."
   ]
 }
