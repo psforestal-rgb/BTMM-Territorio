@@ -1,8 +1,8 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "fecha": "31-12-2026",
   "cambios": [
-    "Formato para leer en el teléfono: índice de contenidos fijo, mapas ampliables, marcadores, resaltado, notas escritas y de voz.",
-    "La página avisa y obliga a actualizar cuando se publica una versión nueva del plan; las anotaciones se conservan."
+    "Corrige que los planes de manejo de Tapantí–Macizo de la Muerte, Los Quetzales y Cerro Vueltas sí están oficializados (CONAC, 2020) y que el Plan de Ordenamiento Ambiental (D. 29393-MINAE) está vigente para la RF Río Macho.",
+    "Agrega cinco elementos: el plan como plan específico, el régimen de las fincas privadas de la RF Río Macho, la oficialización y actualización, la adquisición de tierras y los pasos de fauna en la Ruta 2."
   ]
 }
