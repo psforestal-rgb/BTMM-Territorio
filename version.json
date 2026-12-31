@@ -1,10 +1,9 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "fecha": "31-12-2026",
   "cambios": [
-    "Pasa los visados y las certificaciones al régimen del D. 45745-MINAE, vigente desde el 15-05-2026, que derogó los plazos y la vigencia del manual de 2009, y ajusta el cuarto indicador, la tarea permanente de visados y las acciones 6.1.1 y 6.3.1 a 6.3.4.",
-    "Reemplaza el borrador del reglamento de las tomas de agua por el D. 42548-MINAE publicado (arts. 17, 22, 23 y 24), mantiene los dos escenarios de caudal de la naciente del PNLQ con solicitud de aumento y confirma en SINALEVI las Leyes 10963, 10970 y 10898.",
-    "Incorpora la lectura íntegra del voto 2025-041905 y de dos sentencias del Tribunal Agrario, matiza la tasa de crecimiento de los robles, da el recuento de la parte 14 y agrega subapartados a pendientes sin cambiar su numeración.",
-    "Revisa la página para la consulta pública: generaliza los casos concretos y los datos operativos, aclara que es una propuesta de trabajo no oficial, y adopta colores y tipografía cercanos a la identidad gráfica del Gobierno de Costa Rica, sin escudo ni logos."
+    "Agrega a la parte 2 los mojones del PNLQ colocados sin registro completo, que quedan sin validar hasta cotejarlos con los 253 vértices del decreto, con inventario, entrevistas, búsqueda en campo y medición GNSS (acciones 2.5.1 a 2.5.5).",
+    "Abre la redefinición de límites como línea de trabajo a futuro: ampliación de la RBCV con fincas estatales, tramos del PNLQ junto a la Interamericana, la hipótesis de excluir terrenos con instalaciones de servicio público, sujeta a estudios técnicos, el saldo en metros cuadrados y el análisis ambiental del predio en curso (acciones 2.6.1 a 2.6.6).",
+    "Distingue la corrección cartográfica del cambio de límite con el D. 32981-MINAE, los arts. 36 y 38 de la LOA y tres votos de la Sala Constitucional, y suma la capa de mojones a la parte 8."
   ]
 }
