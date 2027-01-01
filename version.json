@@ -1,7 +1,7 @@
 {
-  "version": "1.10",
+  "version": "1.11",
   "fecha": "31-12-2026",
   "cambios": [
-    "Corrige el título de la parte 2, el resumen inicial y el paso sobre la franja de 2 km: ningún límite tiene un amojonamiento verificado, y en el PNLQ hay mojones colocados por el parque sin registro completo, coherente con la versión 1.9. No cambia acciones, fechas ni pendientes."
+    "Aplica las correcciones comprobadas de una revisión técnica externa de la versión 1.10: corrige la cita del plan de demarcación del PNTMM, registra que el PGM del PNLQ fecha la inscripción registral en 2027 en su ficha y en 2028 en su cuadro general, precisa lo que consta del criterio jurídico pedido por la junta del INCOPESCA, cambia la tolerancia precaria de la estación de trucha por condiciones escritas de transición, fija la vigencia oficial de la Ley 10861 y suma criterios de ejecución en la parte 14. Pendientes 74 a 85. No suma ni quita acciones; la versión interna lleva el mismo número."
   ]
 }
